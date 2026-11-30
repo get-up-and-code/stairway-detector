@@ -1,0 +1,11 @@
+'use client';
+import {groupSetupActivity} from '@/lib/setup-activity.mjs';
+function SymbolGroups({groups,onOpen}){
+ return <div className="setup-symbol-groups">{groups.map(group=><section className="setup-symbol-group" key={group.symbol} aria-label={`${group.symbol} setups`}><div className="setup-symbol-heading"><h3>{group.symbol}</h3><span>{group.setups.length} {group.setups.length===1?'setup':'setups'}</span></div><div className="setup-activity">{group.setups.map(setup=><article key={setup.key} className={`setup-lifecycle ${setup.cancelled?'setup-cancelled':''}`}><button type="button" className={setup.events.some(e=>e.notify&&!e.read)?'forward-event unread-alert':'forward-event read-alert'} onClick={()=>onOpen(setup.latest)}><b>{setup.latest.kind} · v{setup.versionId}</b><time>{setup.latest.event_at} ET</time><p>{setup.latest.detail}</p><span>View price chart and setup →</span></button>{setup.events.length>1&&<details className="setup-history"><summary>Earlier events ({setup.events.length-1})</summary>{setup.events.slice(1).map(event=><button type="button" className="forward-event" key={event.id} onClick={()=>onOpen(event)}><b>{event.kind}</b><time>{event.event_at} ET</time><span>View chart →</span></button>)}</details>}</article>)}</div></section>)}</div>;
+}
+export default function SetupActivity({events,onOpen,currentOnly=false}){
+ const {active,cancelled}=groupSetupActivity(events),cancelledCount=cancelled.reduce((n,g)=>n+g.setups.length,0);
+ const armed=active.map(group=>({...group,setups:group.setups.filter(setup=>setup.latest.kind==='Armed')})).filter(group=>group.setups.length);
+ if(currentOnly)return armed.length?<SymbolGroups groups={armed} onOpen={onOpen}/>:<p className="empty-text">No armed setups in the latest simulation observations. New structures will appear here automatically.</p>;
+ return <><SymbolGroups groups={active} onOpen={onOpen}/>{!active.length&&<p className="empty-text">No uncancelled setups observed since the deployment baseline.</p>}<details className="cancelled-setups"><summary>Cancelled setups ({cancelledCount})</summary>{cancelledCount?<SymbolGroups groups={cancelled} onOpen={onOpen}/>:<p className="empty-text">No cancelled setups.</p>}</details></>;
+}

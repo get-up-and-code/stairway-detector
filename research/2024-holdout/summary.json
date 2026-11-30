@@ -1,0 +1,297 @@
+{
+  "period": {
+    "from": "2024-01-01",
+    "through": "2024-12-31"
+  },
+  "warmup": "No pre-year candles",
+  "settings": {
+    "reversal": 1,
+    "reversalMode": "atr",
+    "atrPeriod": 14,
+    "atrMultiplier": 1,
+    "peakSource": "body",
+    "reversalConfirmation": "close",
+    "minSwingBars": 2,
+    "minHigherHighPct": 0.1,
+    "minHigherLowPct": 1,
+    "entryBuffer": 1.06,
+    "stopBuffer": 0.51
+  },
+  "execution": {
+    "startingCapital": 1000,
+    "allocationPct": 100,
+    "commissionBps": 0,
+    "slippageBps": 0,
+    "limitBuffer": 0.25,
+    "entrySession": "regular",
+    "stopMode": "trailing",
+    "startDate": "",
+    "endDate": ""
+  },
+  "results": [
+    {
+      "symbol": "AMD",
+      "candles": 4023,
+      "closedTrades": 5,
+      "wins": 3,
+      "losses": 2,
+      "breakeven": 0,
+      "winRate": 60,
+      "realizedPnl": 255.73327479317888,
+      "unrealizedPnl": 0,
+      "endingEquity": 1255.733274793179,
+      "totalReturnPct": 25.573327479317886,
+      "maxDrawdown": 13.353433482551658,
+      "profitFactor": 5.512622229992846,
+      "grossProfit": 312.4039336162163,
+      "grossLoss": 56.67065882303743,
+      "skipped": 14,
+      "flaggedTrades": 2,
+      "trades": [
+        {
+          "entry": "2024-01-09 10:00",
+          "exit": "2024-01-11 11:00",
+          "pnl": -22.856370029753823,
+          "returnPct": -2.285637002975382,
+          "reason": "Trailing stop",
+          "flags": []
+        },
+        {
+          "entry": "2024-01-19 11:00",
+          "exit": "2024-01-30 12:00",
+          "pnl": 30.803739723224673,
+          "returnPct": 3.152427010567796,
+          "reason": "Trailing stop",
+          "flags": []
+        },
+        {
+          "entry": "2024-02-29 10:00",
+          "exit": "2024-03-11 09:00",
+          "pnl": 75.00698547591483,
+          "returnPct": 7.4415577371589725,
+          "reason": "Trailing stop",
+          "flags": [
+            "Extended-hours stop fill assumed"
+          ]
+        },
+        {
+          "entry": "2024-07-23 11:00",
+          "exit": "2024-07-24 04:00",
+          "pnl": -33.8142887932836,
+          "returnPct": -3.122411266169633,
+          "reason": "Initial stop",
+          "flags": [
+            "Extended-hours stop fill assumed"
+          ]
+        },
+        {
+          "entry": "2024-09-10 13:00",
+          "exit": "2024-10-10 12:00",
+          "pnl": 206.5932084170768,
+          "returnPct": 19.691670830062076,
+          "reason": "Trailing stop",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "symbol": "TSLA",
+      "candles": 4023,
+      "closedTrades": 5,
+      "wins": 3,
+      "losses": 2,
+      "breakeven": 0,
+      "winRate": 60,
+      "realizedPnl": 107.20728472297884,
+      "unrealizedPnl": 0,
+      "endingEquity": 1107.2072847229788,
+      "totalReturnPct": 10.72072847229788,
+      "maxDrawdown": 23.049700846815877,
+      "profitFactor": 1.8565927752898448,
+      "grossProfit": 232.3627702881042,
+      "grossLoss": 125.15548556512536,
+      "skipped": 11,
+      "flaggedTrades": 3,
+      "trades": [
+        {
+          "entry": "2024-07-03 10:00",
+          "exit": "2024-07-11 11:00",
+          "pnl": 32.13335550382437,
+          "returnPct": 3.213335550382437,
+          "reason": "Trailing stop",
+          "flags": []
+        },
+        {
+          "entry": "2024-09-10 15:00",
+          "exit": "2024-10-01 10:00",
+          "pnl": 101.6850938969292,
+          "returnPct": 9.851933701657453,
+          "reason": "Trailing stop",
+          "flags": []
+        },
+        {
+          "entry": "2024-10-28 10:00",
+          "exit": "2024-10-31 09:00",
+          "pnl": -80.74893998745625,
+          "returnPct": -7.121858003821842,
+          "reason": "Initial stop",
+          "flags": [
+            "Extended-hours stop fill assumed"
+          ]
+        },
+        {
+          "entry": "2024-11-11 15:00",
+          "exit": "2024-11-25 16:00",
+          "pnl": -44.406545577669114,
+          "returnPct": -4.216867469879514,
+          "reason": "Trailing stop",
+          "flags": [
+            "Extended-hours stop fill assumed"
+          ]
+        },
+        {
+          "entry": "2024-12-06 14:00",
+          "exit": "2024-12-20 04:00",
+          "pnl": 98.54432088735064,
+          "returnPct": 9.769796693299568,
+          "reason": "Trailing stop",
+          "flags": [
+            "Extended-hours stop fill assumed"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "candles": 4023,
+      "closedTrades": 6,
+      "wins": 2,
+      "losses": 4,
+      "breakeven": 0,
+      "winRate": 33.33333333333333,
+      "realizedPnl": 68.36242943056132,
+      "unrealizedPnl": 0,
+      "endingEquity": 1068.3624294305614,
+      "totalReturnPct": 6.836242943056137,
+      "maxDrawdown": 14.855625210936518,
+      "profitFactor": 1.4346179109189285,
+      "grossProfit": 225.6556005426771,
+      "grossLoss": 157.29317111211577,
+      "skipped": 13,
+      "flaggedTrades": 3,
+      "trades": [
+        {
+          "entry": "2024-01-16 10:00",
+          "exit": "2024-02-06 12:00",
+          "pnl": 188.1346873329769,
+          "returnPct": 18.813468733297693,
+          "reason": "Trailing stop",
+          "flags": []
+        },
+        {
+          "entry": "2024-02-23 14:00",
+          "exit": "2024-02-28 04:00",
+          "pnl": -68.30030614560903,
+          "returnPct": -5.748532289628183,
+          "reason": "Trailing stop",
+          "flags": [
+            "Extended-hours stop fill assumed"
+          ]
+        },
+        {
+          "entry": "2024-06-12 10:00",
+          "exit": "2024-06-20 13:00",
+          "pnl": 37.52091320970018,
+          "returnPct": 3.3505769996020756,
+          "reason": "Trailing stop",
+          "flags": []
+        },
+        {
+          "entry": "2024-09-24 13:00",
+          "exit": "2024-09-30 04:00",
+          "pnl": -23.67771492111325,
+          "returnPct": -2.045846684742416,
+          "reason": "Trailing stop",
+          "flags": [
+            "Extended-hours stop fill assumed"
+          ]
+        },
+        {
+          "entry": "2024-10-11 10:00",
+          "exit": "2024-10-15 10:00",
+          "pnl": -39.7869592148163,
+          "returnPct": -3.5095480350954738,
+          "reason": "Trailing stop",
+          "flags": []
+        },
+        {
+          "entry": "2024-12-04 11:00",
+          "exit": "2024-12-09 06:00",
+          "pnl": -25.528190830577184,
+          "returnPct": -2.3337059809949716,
+          "reason": "Trailing stop",
+          "flags": [
+            "Extended-hours stop fill assumed"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "SPY",
+      "candles": 4023,
+      "closedTrades": 4,
+      "wins": 3,
+      "losses": 1,
+      "breakeven": 0,
+      "winRate": 75,
+      "realizedPnl": 56.34349194353065,
+      "unrealizedPnl": 0,
+      "endingEquity": 1056.3434919435304,
+      "totalReturnPct": 5.634349194353039,
+      "maxDrawdown": 4.560661718806645,
+      "profitFactor": 4.430789844296358,
+      "grossProfit": 72.76638419302267,
+      "grossLoss": 16.422892249492033,
+      "skipped": 1,
+      "flaggedTrades": 2,
+      "trades": [
+        {
+          "entry": "2024-02-07 10:00",
+          "exit": "2024-04-04 16:00",
+          "pnl": 32.00869670250025,
+          "returnPct": 3.2008696702500257,
+          "reason": "Trailing stop",
+          "flags": [
+            "Extended-hours stop fill assumed"
+          ]
+        },
+        {
+          "entry": "2024-07-15 11:00",
+          "exit": "2024-07-18 11:00",
+          "pnl": -16.422892249492033,
+          "returnPct": -1.5913521176678904,
+          "reason": "Initial stop",
+          "flags": []
+        },
+        {
+          "entry": "2024-08-12 11:00",
+          "exit": "2024-09-03 15:00",
+          "pnl": 26.6620666416636,
+          "returnPct": 2.62528941668535,
+          "reason": "Trailing stop",
+          "flags": []
+        },
+        {
+          "entry": "2024-09-18 14:00",
+          "exit": "2024-10-31 09:00",
+          "pnl": 14.095620848858829,
+          "returnPct": 1.3524250075036581,
+          "reason": "Trailing stop",
+          "flags": [
+            "Extended-hours stop fill assumed"
+          ]
+        }
+      ]
+    }
+  ]
+}

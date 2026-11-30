@@ -1,0 +1,2414 @@
+{
+  "TSLA": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 29.174674868148355,
+          "closed": 13,
+          "drawdown": 11.176758613591957
+        },
+        "validation": {
+          "returnPct": -6.168763417876599,
+          "closed": 9,
+          "drawdown": 13.376685949652439
+        },
+        "holdout": {
+          "returnPct": -1.328439970523776,
+          "closed": 4,
+          "drawdown": 4.0003237386070385
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.25,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 24.52293041493927,
+          "closed": 8,
+          "drawdown": 9.408066603114113
+        },
+        "validation": {
+          "returnPct": 0.6107960992276285,
+          "closed": 3,
+          "drawdown": 5.528614311253802
+        },
+        "holdout": {
+          "returnPct": -4.66670883787077,
+          "closed": 2,
+          "drawdown": 6.015921978453911
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -13.059275876713649,
+          "closed": 5,
+          "drawdown": 13.059275876713649
+        },
+        "validation": {
+          "returnPct": 2.826338881811874,
+          "closed": 3,
+          "drawdown": 5.260235743923905
+        },
+        "holdout": {
+          "returnPct": -5.634256251222613,
+          "closed": 2,
+          "drawdown": 5.971056874254392
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 15.151356488375622,
+          "closed": 6,
+          "drawdown": 11.274968900854162
+        },
+        "validation": {
+          "returnPct": 0.6107960992276285,
+          "closed": 3,
+          "drawdown": 5.528614311253802
+        },
+        "holdout": {
+          "returnPct": -5.634256251222613,
+          "closed": 2,
+          "drawdown": 5.971056874254392
+        }
+      }
+    }
+  ],
+  "NVDA": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 1,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -7.190296332476775,
+          "closed": 10,
+          "drawdown": 22.81155356048766
+        },
+        "validation": {
+          "returnPct": 6.032681025361786,
+          "closed": 4,
+          "drawdown": 11.07138505536971
+        },
+        "holdout": {
+          "returnPct": -8.91862110534184,
+          "closed": 5,
+          "drawdown": 14.28092724170751
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.25,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 1,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 3.915173063539723,
+          "closed": 8,
+          "drawdown": 13.26070954582986
+        },
+        "validation": {
+          "returnPct": 8.994792110242411,
+          "closed": 2,
+          "drawdown": 9.345874393996732
+        },
+        "holdout": {
+          "returnPct": -10.279334056113786,
+          "closed": 4,
+          "drawdown": 12.916503068408995
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 1,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -1.4508153545475966,
+          "closed": 8,
+          "drawdown": 11.280479664021895
+        },
+        "validation": {
+          "returnPct": 1.8032638560428138,
+          "closed": 2,
+          "drawdown": 7.131929160465798
+        },
+        "holdout": {
+          "returnPct": 9.599120404186134,
+          "closed": 4,
+          "drawdown": 7.809345361018222
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -2.8924521198053554,
+          "closed": 12,
+          "drawdown": 15.982009609643555
+        },
+        "validation": {
+          "returnPct": 0.8012884306297208,
+          "closed": 4,
+          "drawdown": 10.192546632080814
+        },
+        "holdout": {
+          "returnPct": 11.425004354775869,
+          "closed": 4,
+          "drawdown": 6.82749189634203
+        }
+      }
+    }
+  ],
+  "AMD": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 1,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 23.597681901103208,
+          "closed": 8,
+          "drawdown": 15.092280645088271
+        },
+        "validation": {
+          "returnPct": 17.446117458481414,
+          "closed": 8,
+          "drawdown": 21.506307132976673
+        },
+        "holdout": {
+          "returnPct": 11.922373324210955,
+          "closed": 4,
+          "drawdown": 11.036765114266787
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 1,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 90.51030777812588,
+          "closed": 4,
+          "drawdown": 13.016400249117712
+        },
+        "validation": {
+          "returnPct": 72.33807583077663,
+          "closed": 3,
+          "drawdown": 10.586369942523858
+        },
+        "holdout": {
+          "returnPct": 0.8842970499972402,
+          "closed": 3,
+          "drawdown": 17.451525059746274
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 1,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 38.246100921738815,
+          "closed": 9,
+          "drawdown": 12.378973915123117
+        },
+        "validation": {
+          "returnPct": 99.53569679945151,
+          "closed": 4,
+          "drawdown": 10.586369942523858
+        },
+        "holdout": {
+          "returnPct": 17.892432396861956,
+          "closed": 3,
+          "drawdown": 8.491203615565
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 46.314981663922914,
+          "closed": 8,
+          "drawdown": 9.129094841914707
+        },
+        "validation": {
+          "returnPct": 54.313438043960005,
+          "closed": 6,
+          "drawdown": 13.42910802662392
+        },
+        "holdout": {
+          "returnPct": 18.492195688101674,
+          "closed": 3,
+          "drawdown": 8.491203615565
+        }
+      }
+    }
+  ],
+  "SPY": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.25,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 4,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -2.5514626706440335,
+          "closed": 4,
+          "drawdown": 2.9118294409422636
+        },
+        "validation": {
+          "returnPct": 0.34661368575357177,
+          "closed": 2,
+          "drawdown": 2.408699875227456
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 4,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -1.5919078564621936,
+          "closed": 2,
+          "drawdown": 1.8162897211043343
+        },
+        "validation": {
+          "returnPct": -0.04491734373694989,
+          "closed": 1,
+          "drawdown": 1.9737791705142897
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -0.8496332734364787,
+          "closed": 6,
+          "drawdown": 3.109577058311684
+        },
+        "validation": {
+          "returnPct": -0.06478631350018693,
+          "closed": 2,
+          "drawdown": 2.1975588110359956
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 4,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -0.32715365868886126,
+          "closed": 3,
+          "drawdown": 3.17428198133281
+        },
+        "validation": {
+          "returnPct": -0.4159513704346862,
+          "closed": 1,
+          "drawdown": 2.337653247447452
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    }
+  ],
+  "AAPL": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 5.10348375304821,
+          "closed": 18,
+          "drawdown": 9.842288018323522
+        },
+        "validation": {
+          "returnPct": -3.998490627187523,
+          "closed": 9,
+          "drawdown": 7.663492669398125
+        },
+        "holdout": {
+          "returnPct": 4.537270256974324,
+          "closed": 7,
+          "drawdown": 7.9484213944004845
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 0.542173345549668,
+          "closed": 11,
+          "drawdown": 7.727461938138684
+        },
+        "validation": {
+          "returnPct": 4.399916642925827,
+          "closed": 9,
+          "drawdown": 9.488094708905187
+        },
+        "holdout": {
+          "returnPct": 13.798021009483508,
+          "closed": 5,
+          "drawdown": 5.176969076146464
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 0.1744353248690267,
+          "closed": 11,
+          "drawdown": 7.795705549582599
+        },
+        "validation": {
+          "returnPct": 14.010062493094843,
+          "closed": 5,
+          "drawdown": 6.890468062724676
+        },
+        "holdout": {
+          "returnPct": 11.922121595726654,
+          "closed": 5,
+          "drawdown": 5.129663443520283
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 0.9297530104892537,
+          "closed": 8,
+          "drawdown": 7.950188744213815
+        },
+        "validation": {
+          "returnPct": 9.39653197495527,
+          "closed": 4,
+          "drawdown": 7.953763496710274
+        },
+        "holdout": {
+          "returnPct": 4.820970463827212,
+          "closed": 4,
+          "drawdown": 7.698605689175481
+        }
+      }
+    }
+  ],
+  "MSFT": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 4,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -1.4982821998898,
+          "closed": 7,
+          "drawdown": 3.666593007375782
+        },
+        "validation": {
+          "returnPct": 0.7192510376686556,
+          "closed": 4,
+          "drawdown": 4.155592751035494
+        },
+        "holdout": {
+          "returnPct": 2.607880459215095,
+          "closed": 4,
+          "drawdown": 3.305636211648846
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 4,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -2.8809281421695254,
+          "closed": 10,
+          "drawdown": 4.6960577926584115
+        },
+        "validation": {
+          "returnPct": -1.1982734740981993,
+          "closed": 4,
+          "drawdown": 4.848226932602485
+        },
+        "holdout": {
+          "returnPct": 5.573529118535436,
+          "closed": 3,
+          "drawdown": 3.1688967724090085
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -8.028809438638495,
+          "closed": 14,
+          "drawdown": 11.04453928740127
+        },
+        "validation": {
+          "returnPct": -0.21696864662097415,
+          "closed": 8,
+          "drawdown": 6.234241617167754
+        },
+        "holdout": {
+          "returnPct": 5.86128319879331,
+          "closed": 5,
+          "drawdown": 3.8035011276372854
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 4,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -1.1891783249355692,
+          "closed": 4,
+          "drawdown": 4.1408404446226035
+        },
+        "validation": {
+          "returnPct": -2.3128795233065436,
+          "closed": 3,
+          "drawdown": 3.200315035469897
+        },
+        "holdout": {
+          "returnPct": 7.530152424945302,
+          "closed": 2,
+          "drawdown": 2.918393874515033
+        }
+      }
+    }
+  ],
+  "AMZN": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -3.8362558060871854,
+          "closed": 8,
+          "drawdown": 5.9277874459592335
+        },
+        "validation": {
+          "returnPct": -3.5246292512003508,
+          "closed": 3,
+          "drawdown": 3.5246292512003494
+        },
+        "holdout": {
+          "returnPct": -3.525254995132454,
+          "closed": 4,
+          "drawdown": 3.755251144469878
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -6.298011543152715,
+          "closed": 8,
+          "drawdown": 11.81766296293805
+        },
+        "validation": {
+          "returnPct": 0.21873033127852715,
+          "closed": 5,
+          "drawdown": 4.954265838750829
+        },
+        "holdout": {
+          "returnPct": -7.499735995677803,
+          "closed": 6,
+          "drawdown": 7.4997359956778045
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -2.520343454747276,
+          "closed": 16,
+          "drawdown": 8.815374559927493
+        },
+        "validation": {
+          "returnPct": -2.4712874726087186,
+          "closed": 6,
+          "drawdown": 5.327438475473579
+        },
+        "holdout": {
+          "returnPct": -6.255853320076987,
+          "closed": 6,
+          "drawdown": 6.47933971289633
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -8.426003769352231,
+          "closed": 9,
+          "drawdown": 8.868535958561285
+        },
+        "validation": {
+          "returnPct": -1.8077108766880956,
+          "closed": 5,
+          "drawdown": 5.327438475473575
+        },
+        "holdout": {
+          "returnPct": -3.8469738294102607,
+          "closed": 3,
+          "drawdown": 4.393044797174779
+        }
+      }
+    }
+  ],
+  "META": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "validation": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "validation": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "validation": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "validation": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    }
+  ],
+  "GOOGL": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 1,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 0.9466081468116672,
+          "closed": 9,
+          "drawdown": 14.218953982051552
+        },
+        "validation": {
+          "returnPct": 21.892452930467975,
+          "closed": 4,
+          "drawdown": 8.201468430574758
+        },
+        "holdout": {
+          "returnPct": -7.472210829408398,
+          "closed": 3,
+          "drawdown": 9.969538205536645
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.25,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 1,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 48.34020064052782,
+          "closed": 6,
+          "drawdown": 9.036366683425523
+        },
+        "validation": {
+          "returnPct": 14.032328512930281,
+          "closed": 3,
+          "drawdown": 9.025156844154235
+        },
+        "holdout": {
+          "returnPct": -6.123596249042262,
+          "closed": 0,
+          "drawdown": 14.25659253064318
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 1,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 43.599780826345146,
+          "closed": 8,
+          "drawdown": 9.036366683425516
+        },
+        "validation": {
+          "returnPct": 14.690774707413778,
+          "closed": 4,
+          "drawdown": 8.828536266998714
+        },
+        "holdout": {
+          "returnPct": -11.71440470522268,
+          "closed": 2,
+          "drawdown": 12.945608694515641
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 46.588256710868905,
+          "closed": 8,
+          "drawdown": 9.036366683425516
+        },
+        "validation": {
+          "returnPct": 0.5454800647377134,
+          "closed": 5,
+          "drawdown": 8.215052242122194
+        },
+        "holdout": {
+          "returnPct": -5.511757709805021,
+          "closed": 2,
+          "drawdown": 12.945608694515661
+        }
+      }
+    }
+  ],
+  "NFLX": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -10.342424092520474,
+          "closed": 12,
+          "drawdown": 14.655346732766503
+        },
+        "validation": {
+          "returnPct": 20.145307479488682,
+          "closed": 3,
+          "drawdown": 6.4193835818604175
+        },
+        "holdout": {
+          "returnPct": 4.62382136080961,
+          "closed": 3,
+          "drawdown": 7.32751917228049
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -7.268721509101017,
+          "closed": 10,
+          "drawdown": 17.927654888626375
+        },
+        "validation": {
+          "returnPct": 2.9005576354890206,
+          "closed": 1,
+          "drawdown": 3.1309987598209714
+        },
+        "holdout": {
+          "returnPct": 4.406798830326575,
+          "closed": 3,
+          "drawdown": 10.391928209941302
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -12.634480336445097,
+          "closed": 15,
+          "drawdown": 20.271190620004884
+        },
+        "validation": {
+          "returnPct": 15.289794738791397,
+          "closed": 3,
+          "drawdown": 6.517271255937987
+        },
+        "holdout": {
+          "returnPct": 1.8786998864028792,
+          "closed": 3,
+          "drawdown": 9.75906118535031
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -4.708915295617988,
+          "closed": 8,
+          "drawdown": 16.632132259392325
+        },
+        "validation": {
+          "returnPct": 13.990485932076414,
+          "closed": 2,
+          "drawdown": 5.964200957221935
+        },
+        "holdout": {
+          "returnPct": -3.4011641587328723,
+          "closed": 2,
+          "drawdown": 11.194083690288954
+        }
+      }
+    }
+  ],
+  "PLTR": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 18.77160108684062,
+          "closed": 22,
+          "drawdown": 28.929655603834153
+        },
+        "validation": {
+          "returnPct": -12.376871406162115,
+          "closed": 10,
+          "drawdown": 21.447982249055258
+        },
+        "holdout": {
+          "returnPct": -19.885327347205152,
+          "closed": 7,
+          "drawdown": 22.591978780121977
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 26.691161863256085,
+          "closed": 13,
+          "drawdown": 18.840773727964294
+        },
+        "validation": {
+          "returnPct": -15.559053633195264,
+          "closed": 6,
+          "drawdown": 16.923646616612928
+        },
+        "holdout": {
+          "returnPct": 16.48140489616805,
+          "closed": 4,
+          "drawdown": 10.66720493259814
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 8.840571432734269,
+          "closed": 15,
+          "drawdown": 18.309620594966518
+        },
+        "validation": {
+          "returnPct": -11.947565949260108,
+          "closed": 4,
+          "drawdown": 16.4439244308894
+        },
+        "holdout": {
+          "returnPct": -0.19403854148445365,
+          "closed": 5,
+          "drawdown": 12.18366062507869
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 22.076167341190157,
+          "closed": 15,
+          "drawdown": 18.343902613584323
+        },
+        "validation": {
+          "returnPct": 0.08453348391275206,
+          "closed": 5,
+          "drawdown": 7.306180293740723
+        },
+        "holdout": {
+          "returnPct": 17.614197585987345,
+          "closed": 4,
+          "drawdown": 10.66720493259815
+        }
+      }
+    }
+  ],
+  "COIN": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -3.917294248893266,
+          "closed": 16,
+          "drawdown": 24.74814887979049
+        },
+        "validation": {
+          "returnPct": 0.7054582305242807,
+          "closed": 6,
+          "drawdown": 9.193161384358158
+        },
+        "holdout": {
+          "returnPct": 1.102814843175115,
+          "closed": 2,
+          "drawdown": 6.202584427720263
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.25,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -2.0066872545070003,
+          "closed": 8,
+          "drawdown": 16.20450921111027
+        },
+        "validation": {
+          "returnPct": 1.2244662333430911,
+          "closed": 3,
+          "drawdown": 9.57097318470396
+        },
+        "holdout": {
+          "returnPct": 0.4587426806655248,
+          "closed": 2,
+          "drawdown": 6.202584427720263
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 2.023093250414454,
+          "closed": 11,
+          "drawdown": 13.890787886719291
+        },
+        "validation": {
+          "returnPct": -0.34512884086919104,
+          "closed": 3,
+          "drawdown": 9.57097318470394
+        },
+        "holdout": {
+          "returnPct": 1.102814843175115,
+          "closed": 2,
+          "drawdown": 6.202584427720263
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 6.126903312764886,
+          "closed": 11,
+          "drawdown": 11.352242020884185
+        },
+        "validation": {
+          "returnPct": -0.8522613640503218,
+          "closed": 3,
+          "drawdown": 7.544263288934413
+        },
+        "holdout": {
+          "returnPct": 1.102814843175115,
+          "closed": 2,
+          "drawdown": 6.202584427720263
+        }
+      }
+    }
+  ],
+  "AVGO": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 1.9419232715623957,
+          "closed": 16,
+          "drawdown": 16.64672221080207
+        },
+        "validation": {
+          "returnPct": 21.43981151108376,
+          "closed": 2,
+          "drawdown": 5.211596728477606
+        },
+        "holdout": {
+          "returnPct": -7.004762021184973,
+          "closed": 2,
+          "drawdown": 7.529269949360103
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.25,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -22.772738967087303,
+          "closed": 11,
+          "drawdown": 24.344340741012573
+        },
+        "validation": {
+          "returnPct": 19.264785344867107,
+          "closed": 3,
+          "drawdown": 6.291310859779749
+        },
+        "holdout": {
+          "returnPct": -4.0147889991120955,
+          "closed": 1,
+          "drawdown": 4.556160850528792
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 20.234208816748954,
+          "closed": 9,
+          "drawdown": 14.787593978711996
+        },
+        "validation": {
+          "returnPct": 5.774469331732401,
+          "closed": 3,
+          "drawdown": 7.705779300804022
+        },
+        "holdout": {
+          "returnPct": -7.004762021184973,
+          "closed": 2,
+          "drawdown": 7.529269949360103
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 20.671903642793588,
+          "closed": 9,
+          "drawdown": 16.71018528469169
+        },
+        "validation": {
+          "returnPct": 10.87294010934916,
+          "closed": 3,
+          "drawdown": 13.459442762514964
+        },
+        "holdout": {
+          "returnPct": -7.203992952790028,
+          "closed": 2,
+          "drawdown": 7.727377186833759
+        }
+      }
+    }
+  ],
+  "MU": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 59.98410155746319,
+          "closed": 17,
+          "drawdown": 11.287402184415809
+        },
+        "validation": {
+          "returnPct": 11.065373947984568,
+          "closed": 7,
+          "drawdown": 12.588278056365434
+        },
+        "holdout": {
+          "returnPct": -4.172998282785311,
+          "closed": 4,
+          "drawdown": 8.149917491940478
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 48.62081606396027,
+          "closed": 11,
+          "drawdown": 17.593025423777163
+        },
+        "validation": {
+          "returnPct": 41.05831948361529,
+          "closed": 6,
+          "drawdown": 11.3075785628192
+        },
+        "holdout": {
+          "returnPct": 2.1199467743768796,
+          "closed": 2,
+          "drawdown": 10.877123148040415
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 49.26640984606203,
+          "closed": 18,
+          "drawdown": 21.72997418942258
+        },
+        "validation": {
+          "returnPct": 75.01773786907158,
+          "closed": 8,
+          "drawdown": 14.168768366421608
+        },
+        "holdout": {
+          "returnPct": 0.32023872524131747,
+          "closed": 4,
+          "drawdown": 11.913951172599532
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 95.727435605394,
+          "closed": 11,
+          "drawdown": 11.565052127118095
+        },
+        "validation": {
+          "returnPct": 57.67575362723585,
+          "closed": 4,
+          "drawdown": 11.307578562819188
+        },
+        "holdout": {
+          "returnPct": 3.5488930984497458,
+          "closed": 2,
+          "drawdown": 6.932612355251748
+        }
+      }
+    }
+  ],
+  "QQQ": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 1.2672784242905744,
+          "closed": 1,
+          "drawdown": 1.5494072195234494
+        },
+        "validation": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.25,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -1.3583283228443155,
+          "closed": 1,
+          "drawdown": 2.175637803924034
+        },
+        "validation": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -1.5002162572558375,
+          "closed": 1,
+          "drawdown": 1.5494072195234692
+        },
+        "validation": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "validation": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    }
+  ],
+  "IWM": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.25,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -2.843601301255716,
+          "closed": 7,
+          "drawdown": 3.8300821976478763
+        },
+        "validation": {
+          "returnPct": 1.3716630604143631,
+          "closed": 3,
+          "drawdown": 5.42637024569207
+        },
+        "holdout": {
+          "returnPct": -1.491810797920412,
+          "closed": 1,
+          "drawdown": 1.4918107979204138
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 0.14371680969387235,
+          "closed": 7,
+          "drawdown": 4.7703028408899435
+        },
+        "validation": {
+          "returnPct": -1.840727687228172,
+          "closed": 1,
+          "drawdown": 3.0752930685880426
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -4.23280206698008,
+          "closed": 8,
+          "drawdown": 5.352576234271689
+        },
+        "validation": {
+          "returnPct": -1.0492612870169449,
+          "closed": 2,
+          "drawdown": 4.424289376030128
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -2.874154596442169,
+          "closed": 5,
+          "drawdown": 3.4922782857279775
+        },
+        "validation": {
+          "returnPct": 6.8259056405036045,
+          "closed": 3,
+          "drawdown": 5.42637024569207
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    }
+  ],
+  "DIA": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.25,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -4.894365352643404,
+          "closed": 9,
+          "drawdown": 5.64744895568662
+        },
+        "validation": {
+          "returnPct": 6.546993146361646,
+          "closed": 1,
+          "drawdown": 1.8495947997519662
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -5.02008333098386,
+          "closed": 10,
+          "drawdown": 6.363186717404866
+        },
+        "validation": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -3.8014888733623353,
+          "closed": 7,
+          "drawdown": 5.161824306305445
+        },
+        "validation": {
+          "returnPct": 6.546993146361646,
+          "closed": 1,
+          "drawdown": 1.8495947997519662
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.5,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -3.5120831841732647,
+          "closed": 5,
+          "drawdown": 4.900699889810249
+        },
+        "validation": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        },
+        "holdout": {
+          "returnPct": 0,
+          "closed": 0,
+          "drawdown": 0
+        }
+      }
+    }
+  ],
+  "SMH": [
+    {
+      "label": "ATR lower",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 0.75,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 1,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 13.535002714345556,
+          "closed": 6,
+          "drawdown": 8.133831027620744
+        },
+        "validation": {
+          "returnPct": 29.384353542445552,
+          "closed": 5,
+          "drawdown": 9.431772299213991
+        },
+        "holdout": {
+          "returnPct": -2.9191989144898067,
+          "closed": 2,
+          "drawdown": 5.490299804606949
+        }
+      }
+    },
+    {
+      "label": "ATR higher",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1.25,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 1,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 4.681690582056697,
+          "closed": 9,
+          "drawdown": 11.7261456734008
+        },
+        "validation": {
+          "returnPct": 32.14452966493968,
+          "closed": 4,
+          "drawdown": 9.496360754991331
+        },
+        "holdout": {
+          "returnPct": 1.9605304554078495,
+          "closed": 2,
+          "drawdown": 5.987292040380028
+        }
+      }
+    },
+    {
+      "label": "Width adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 2,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 1,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": 8.855378920237445,
+          "closed": 8,
+          "drawdown": 7.173389148823986
+        },
+        "validation": {
+          "returnPct": 43.40389420168134,
+          "closed": 4,
+          "drawdown": 5.814618919621945
+        },
+        "holdout": {
+          "returnPct": 1.9605304554078495,
+          "closed": 2,
+          "drawdown": 5.987292040380028
+        }
+      }
+    },
+    {
+      "label": "HL adjacent",
+      "config": {
+        "reversal": 1,
+        "reversalMode": "atr",
+        "atrPeriod": 14,
+        "atrMultiplier": 1,
+        "peakSource": "body",
+        "reversalConfirmation": "close",
+        "minSwingBars": 0,
+        "minHigherHighPct": 0.1,
+        "minHigherLowPct": 0.5,
+        "entryBuffer": 1.06,
+        "stopBuffer": 0.51
+      },
+      "periods": {
+        "train": {
+          "returnPct": -14.54221465951775,
+          "closed": 14,
+          "drawdown": 20.455896720485136
+        },
+        "validation": {
+          "returnPct": 27.876000028999105,
+          "closed": 5,
+          "drawdown": 7.077066558066643
+        },
+        "holdout": {
+          "returnPct": 1.9605304554078495,
+          "closed": 2,
+          "drawdown": 5.987292040380028
+        }
+      }
+    }
+  ]
+}

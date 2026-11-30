@@ -1,0 +1,394 @@
+[
+  {
+    "name": "AAPL research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 0.75,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 0,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 0,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "trailing",
+      "reentryAtClose": false,
+      "overnightAtClose": true
+    },
+    "assessment": "Candidate for manual validation"
+  },
+  {
+    "name": "MSFT research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 0.75,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 4,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 0,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "structure",
+      "reentryAtClose": false,
+      "overnightAtClose": true
+    },
+    "assessment": "No consistent edge established"
+  },
+  {
+    "name": "AMZN research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 0.75,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 2,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 0,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "structure",
+      "reentryAtClose": false,
+      "overnightAtClose": false
+    },
+    "assessment": "No consistent edge established"
+  },
+  {
+    "name": "META research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 0.75,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 0,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 0,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "structure",
+      "reentryAtClose": false,
+      "overnightAtClose": false
+    },
+    "assessment": "No consistent edge established"
+  },
+  {
+    "name": "GOOGL research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 1,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 0,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 1,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "trailing",
+      "reentryAtClose": false,
+      "overnightAtClose": true
+    },
+    "assessment": "No consistent edge established"
+  },
+  {
+    "name": "NFLX research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 0.75,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 2,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 0,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "trailing",
+      "reentryAtClose": false,
+      "overnightAtClose": true
+    },
+    "assessment": "No consistent edge established"
+  },
+  {
+    "name": "PLTR research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 0.75,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 0,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 0,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "trailing",
+      "reentryAtClose": false,
+      "overnightAtClose": true
+    },
+    "assessment": "No consistent edge established"
+  },
+  {
+    "name": "COIN research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 1,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 0,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 0,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "structure",
+      "reentryAtClose": false,
+      "overnightAtClose": false
+    },
+    "assessment": "Candidate for manual validation"
+  },
+  {
+    "name": "AVGO research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 1,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 0,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 0,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "trailing",
+      "reentryAtClose": false,
+      "overnightAtClose": false
+    },
+    "assessment": "No consistent edge established"
+  },
+  {
+    "name": "MU research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 0.75,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 2,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 0,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "trailing",
+      "reentryAtClose": false,
+      "overnightAtClose": true
+    },
+    "assessment": "Candidate for manual validation"
+  },
+  {
+    "name": "QQQ research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 1,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 0,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 0,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "trailing",
+      "reentryAtClose": false,
+      "overnightAtClose": false
+    },
+    "assessment": "No consistent edge established"
+  },
+  {
+    "name": "IWM research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 1.5,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 0,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 0,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "structure",
+      "reentryAtClose": false,
+      "overnightAtClose": false
+    },
+    "assessment": "No consistent edge established"
+  },
+  {
+    "name": "DIA research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 1.5,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 0,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 0,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "structure",
+      "reentryAtClose": false,
+      "overnightAtClose": false
+    },
+    "assessment": "No consistent edge established"
+  },
+  {
+    "name": "SMH research candidate — 2025 train",
+    "config": {
+      "reversal": 1,
+      "reversalMode": "atr",
+      "atrPeriod": 14,
+      "atrMultiplier": 1,
+      "peakSource": "body",
+      "reversalConfirmation": "close",
+      "minSwingBars": 0,
+      "minHigherHighPct": 0.1,
+      "minHigherLowPct": 1,
+      "entryBuffer": 1.06,
+      "stopBuffer": 0.51
+    },
+    "execution": {
+      "startingCapital": 1000,
+      "allocationPct": 100,
+      "commissionBps": 0,
+      "slippageBps": 0,
+      "limitBuffer": 0.25,
+      "entrySession": "regular",
+      "stopMode": "trailing",
+      "reentryAtClose": false,
+      "overnightAtClose": true
+    },
+    "assessment": "Mixed: failed 2024 check"
+  }
+]

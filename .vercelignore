@@ -1,0 +1,7 @@
+data/
+research/
+tests/
+.npm-cache/
+.env*
+!.env.example
+.git/

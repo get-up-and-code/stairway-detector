@@ -1,0 +1,644 @@
+{
+  "continuous": {
+    "TSLA": {
+      "baseline": {
+        "returnPct": 24.658416319086452,
+        "drawdown": 12.714022978862646,
+        "closed": 5,
+        "winRate": 80,
+        "realizedPnl": 246.58416319086416,
+        "openPnl": 0,
+        "skipped": 22
+      },
+      "candidate": {
+        "returnPct": 14.938592457468491,
+        "drawdown": 11.026190671033982,
+        "closed": 15,
+        "winRate": 40,
+        "realizedPnl": 149.3859245746846,
+        "openPnl": 0,
+        "skipped": 46
+      },
+      "stressed": {
+        "returnPct": 12.550049345581993,
+        "drawdown": 11.274968900854162,
+        "closed": 15,
+        "winRate": 40,
+        "realizedPnl": 125.50049345581985,
+        "openPnl": 0,
+        "skipped": 46
+      }
+    },
+    "NVDA": {
+      "baseline": {
+        "returnPct": 12.380924583117569,
+        "drawdown": 10.90707405208283,
+        "closed": 11,
+        "winRate": 45.45454545454545,
+        "realizedPnl": 123.8092458311759,
+        "openPnl": 0,
+        "skipped": 19
+      },
+      "candidate": {
+        "returnPct": 24.17024793762352,
+        "drawdown": 10.907074052082825,
+        "closed": 15,
+        "winRate": 46.666666666666664,
+        "realizedPnl": 241.70247937623532,
+        "openPnl": 0,
+        "skipped": 20
+      },
+      "stressed": {
+        "returnPct": 21.589861454098468,
+        "drawdown": 11.422199747627605,
+        "closed": 15,
+        "winRate": 46.666666666666664,
+        "realizedPnl": 215.89861454098428,
+        "openPnl": 0,
+        "skipped": 20
+      }
+    },
+    "AMD": {
+      "baseline": {
+        "returnPct": 157.28370134695572,
+        "drawdown": 11.613684710373803,
+        "closed": 7,
+        "winRate": 57.14285714285714,
+        "realizedPnl": 1572.8370134695585,
+        "openPnl": 0,
+        "skipped": 32
+      },
+      "candidate": {
+        "returnPct": 220.09702799824345,
+        "drawdown": 12.942419361240129,
+        "closed": 16,
+        "winRate": 62.5,
+        "realizedPnl": 2200.970279982434,
+        "openPnl": 0,
+        "skipped": 18
+      },
+      "stressed": {
+        "returnPct": 205.14558412195365,
+        "drawdown": 13.428579325210723,
+        "closed": 15,
+        "winRate": 60,
+        "realizedPnl": 2051.4558412195365,
+        "openPnl": 0,
+        "skipped": 19
+      }
+    },
+    "SPY": {
+      "baseline": {
+        "returnPct": -3.141072630552122,
+        "drawdown": 4.1820538009022465,
+        "closed": 2,
+        "winRate": 0,
+        "realizedPnl": -31.410726305521226,
+        "openPnl": 0,
+        "skipped": 3
+      },
+      "candidate": {
+        "returnPct": -2.819883788411892,
+        "drawdown": 4.757658458336407,
+        "closed": 13,
+        "winRate": 38.46153846153847,
+        "realizedPnl": -28.19883788411901,
+        "openPnl": 0,
+        "skipped": 9
+      },
+      "stressed": {
+        "returnPct": -2.446774101741067,
+        "drawdown": 4.349024713564853,
+        "closed": 6,
+        "winRate": 33.33333333333333,
+        "realizedPnl": -24.46774101741081,
+        "openPnl": 0,
+        "skipped": 16
+      }
+    },
+    "AAPL": {
+      "baseline": {
+        "returnPct": -15.273301609776645,
+        "drawdown": 15.31478070018086,
+        "closed": 8,
+        "winRate": 25,
+        "realizedPnl": -152.73301609776647,
+        "openPnl": 0,
+        "skipped": 18
+      },
+      "candidate": {
+        "returnPct": 37.598593429606076,
+        "drawdown": 7.183742866376225,
+        "closed": 23,
+        "winRate": 52.17391304347826,
+        "realizedPnl": 398.5039997388317,
+        "openPnl": -22.518065442770713,
+        "skipped": 50
+      },
+      "stressed": {
+        "returnPct": 33.14527777716465,
+        "drawdown": 7.795705549582599,
+        "closed": 23,
+        "winRate": 47.82608695652174,
+        "realizedPnl": 354.1894610711406,
+        "openPnl": -22.736683299494167,
+        "skipped": 50
+      }
+    },
+    "MSFT": {
+      "baseline": {
+        "returnPct": 20.61864241730882,
+        "drawdown": 7.015044568604149,
+        "closed": 4,
+        "winRate": 50,
+        "realizedPnl": 206.18642417308828,
+        "openPnl": 0,
+        "skipped": 14
+      },
+      "candidate": {
+        "returnPct": 4.818791621339313,
+        "drawdown": 6.633304452870793,
+        "closed": 19,
+        "winRate": 36.84210526315789,
+        "realizedPnl": 48.18791621339315,
+        "openPnl": 0,
+        "skipped": 15
+      },
+      "stressed": {
+        "returnPct": 3.071890607308969,
+        "drawdown": 7.652805735060732,
+        "closed": 17,
+        "winRate": 41.17647058823529,
+        "realizedPnl": 30.718906073089908,
+        "openPnl": 0,
+        "skipped": 17
+      }
+    },
+    "AMZN": {
+      "baseline": {
+        "returnPct": -23.619833117272226,
+        "drawdown": 25.55263547352763,
+        "closed": 14,
+        "winRate": 14.285714285714285,
+        "realizedPnl": -236.1983311727223,
+        "openPnl": 0,
+        "skipped": 10
+      },
+      "candidate": {
+        "returnPct": -5.70623977154291,
+        "drawdown": 12.414157382881404,
+        "closed": 24,
+        "winRate": 25,
+        "realizedPnl": -57.06239771542885,
+        "openPnl": 0,
+        "skipped": 35
+      },
+      "stressed": {
+        "returnPct": -8.821874535092878,
+        "drawdown": 14.593742638217662,
+        "closed": 24,
+        "winRate": 20.833333333333336,
+        "realizedPnl": -88.21874535092816,
+        "openPnl": 0,
+        "skipped": 35
+      }
+    },
+    "META": {
+      "baseline": {
+        "returnPct": 8.13762147489474,
+        "drawdown": 9.424149182141988,
+        "closed": 4,
+        "winRate": 50,
+        "realizedPnl": 81.37621474894735,
+        "openPnl": 0,
+        "skipped": 17
+      },
+      "candidate": {
+        "returnPct": -13.85896840179427,
+        "drawdown": 16.699623092742563,
+        "closed": 23,
+        "winRate": 21.73913043478261,
+        "realizedPnl": -138.58968401794252,
+        "openPnl": 0,
+        "skipped": 64
+      },
+      "stressed": {
+        "returnPct": 0,
+        "drawdown": 0,
+        "closed": 0,
+        "winRate": null,
+        "realizedPnl": 0,
+        "openPnl": 0,
+        "skipped": 87
+      }
+    },
+    "GOOGL": {
+      "baseline": {
+        "returnPct": 40.91084356923265,
+        "drawdown": 17.442696930913097,
+        "closed": 7,
+        "winRate": 57.14285714285714,
+        "realizedPnl": 409.10843569232645,
+        "openPnl": 0,
+        "skipped": 21
+      },
+      "candidate": {
+        "returnPct": 48.28058319717123,
+        "drawdown": 18.152190272789124,
+        "closed": 14,
+        "winRate": 50,
+        "realizedPnl": 482.8058319717128,
+        "openPnl": 0,
+        "skipped": 20
+      },
+      "stressed": {
+        "returnPct": 45.402580148002095,
+        "drawdown": 18.55227539561627,
+        "closed": 14,
+        "winRate": 50,
+        "realizedPnl": 454.0258014800213,
+        "openPnl": 0,
+        "skipped": 20
+      }
+    },
+    "NFLX": {
+      "baseline": {
+        "returnPct": -14.085916423471955,
+        "drawdown": 15.859574913652699,
+        "closed": 5,
+        "winRate": 0,
+        "realizedPnl": -140.85916423471946,
+        "openPnl": 0,
+        "skipped": 9
+      },
+      "candidate": {
+        "returnPct": 16.921736705851753,
+        "drawdown": 12.46590216641306,
+        "closed": 16,
+        "winRate": 37.5,
+        "realizedPnl": 169.21736705851828,
+        "openPnl": 0,
+        "skipped": 31
+      },
+      "stressed": {
+        "returnPct": 14.331805165634393,
+        "drawdown": 13.076501299675067,
+        "closed": 16,
+        "winRate": 37.5,
+        "realizedPnl": 143.3180516563444,
+        "openPnl": 0,
+        "skipped": 31
+      }
+    },
+    "PLTR": {
+      "baseline": {
+        "returnPct": -3.4432148714797606,
+        "drawdown": 26.642394063735004,
+        "closed": 15,
+        "winRate": 60,
+        "realizedPnl": -34.43214871479789,
+        "openPnl": 0,
+        "skipped": 31
+      },
+      "candidate": {
+        "returnPct": 40.62566067981119,
+        "drawdown": 18.08056699273094,
+        "closed": 30,
+        "winRate": 46.666666666666664,
+        "realizedPnl": 311.5402718642829,
+        "openPnl": 94.71633493382889,
+        "skipped": 57
+      },
+      "stressed": {
+        "returnPct": 34.747359413907034,
+        "drawdown": 19.62722771102318,
+        "closed": 30,
+        "winRate": 43.333333333333336,
+        "realizedPnl": 257.5963293492787,
+        "openPnl": 89.8772647897911,
+        "skipped": 57
+      }
+    },
+    "COIN": {
+      "baseline": {
+        "returnPct": -39.567807402528196,
+        "drawdown": 47.68004706137786,
+        "closed": 13,
+        "winRate": 15.384615384615385,
+        "realizedPnl": -395.6780740252821,
+        "openPnl": 0,
+        "skipped": 15
+      },
+      "candidate": {
+        "returnPct": 8.461357733722409,
+        "drawdown": 13.169266772516217,
+        "closed": 18,
+        "winRate": 44.44444444444444,
+        "realizedPnl": 84.61357733722382,
+        "openPnl": 0,
+        "skipped": 39
+      },
+      "stressed": {
+        "returnPct": 5.762282529027707,
+        "drawdown": 14.145492564817976,
+        "closed": 18,
+        "winRate": 38.88888888888889,
+        "realizedPnl": 57.622825290276225,
+        "openPnl": 0,
+        "skipped": 39
+      }
+    },
+    "AVGO": {
+      "baseline": {
+        "returnPct": -5.843606951958035,
+        "drawdown": 22.24338924375738,
+        "closed": 12,
+        "winRate": 25,
+        "realizedPnl": -58.43606951958027,
+        "openPnl": 0,
+        "skipped": 25
+      },
+      "candidate": {
+        "returnPct": 29.9095667425185,
+        "drawdown": 19.31964712257665,
+        "closed": 17,
+        "winRate": 41.17647058823529,
+        "realizedPnl": 299.09566742518484,
+        "openPnl": 0,
+        "skipped": 53
+      },
+      "stressed": {
+        "returnPct": 26.85422168781122,
+        "drawdown": 19.834442857932057,
+        "closed": 17,
+        "winRate": 35.294117647058826,
+        "realizedPnl": 268.54221687811315,
+        "openPnl": 0,
+        "skipped": 53
+      }
+    },
+    "MU": {
+      "baseline": {
+        "returnPct": 82.24320942001533,
+        "drawdown": 20.952909580448022,
+        "closed": 10,
+        "winRate": 70,
+        "realizedPnl": 822.4320942001533,
+        "openPnl": 0,
+        "skipped": 38
+      },
+      "candidate": {
+        "returnPct": 277.1957450836678,
+        "drawdown": 20.95290958044803,
+        "closed": 23,
+        "winRate": 65.21739130434783,
+        "realizedPnl": 2771.957450836679,
+        "openPnl": 0,
+        "skipped": 53
+      },
+      "stressed": {
+        "returnPct": 192.79168279816813,
+        "drawdown": 11.3075785628192,
+        "closed": 21,
+        "winRate": 57.14285714285714,
+        "realizedPnl": 1927.9168279816818,
+        "openPnl": 0,
+        "skipped": 55
+      }
+    },
+    "QQQ": {
+      "baseline": {
+        "returnPct": -1.5350133822527257,
+        "drawdown": 5.012533624733601,
+        "closed": 3,
+        "winRate": 33.33333333333333,
+        "realizedPnl": -15.350133822527335,
+        "openPnl": 0,
+        "skipped": 11
+      },
+      "candidate": {
+        "returnPct": 10.95224234000547,
+        "drawdown": 10.030663655081472,
+        "closed": 17,
+        "winRate": 41.17647058823529,
+        "realizedPnl": 109.52242340005492,
+        "openPnl": 0,
+        "skipped": 41
+      },
+      "stressed": {
+        "returnPct": -1.5002162572558375,
+        "drawdown": 1.5494072195234692,
+        "closed": 1,
+        "winRate": 0,
+        "realizedPnl": -15.002162572558468,
+        "openPnl": 0,
+        "skipped": 57
+      }
+    },
+    "IWM": {
+      "baseline": {
+        "returnPct": -0.9550468404777468,
+        "drawdown": 4.820698042973489,
+        "closed": 2,
+        "winRate": 50,
+        "realizedPnl": -9.550468404777419,
+        "openPnl": 0,
+        "skipped": 7
+      },
+      "candidate": {
+        "returnPct": 5.960341663997193,
+        "drawdown": 5.161192990677579,
+        "closed": 11,
+        "winRate": 63.63636363636363,
+        "realizedPnl": 59.60341663997204,
+        "openPnl": 0,
+        "skipped": 17
+      },
+      "stressed": {
+        "returnPct": 4.341052826287761,
+        "drawdown": 5.426370245692054,
+        "closed": 11,
+        "winRate": 45.45454545454545,
+        "realizedPnl": 43.410528262877705,
+        "openPnl": 0,
+        "skipped": 17
+      }
+    },
+    "DIA": {
+      "baseline": {
+        "returnPct": -1.2916889262001074,
+        "drawdown": 1.2916889262001063,
+        "closed": 1,
+        "winRate": 0,
+        "realizedPnl": -12.916889262001034,
+        "openPnl": 0,
+        "skipped": 6
+      },
+      "candidate": {
+        "returnPct": 2.0931024356337646,
+        "drawdown": 3.873102558633327,
+        "closed": 14,
+        "winRate": 42.857142857142854,
+        "realizedPnl": 20.93102435633735,
+        "openPnl": 0,
+        "skipped": 18
+      },
+      "stressed": {
+        "returnPct": 3.1125187861427372,
+        "drawdown": 4.591945841597349,
+        "closed": 10,
+        "winRate": 40,
+        "realizedPnl": 31.125187861427108,
+        "openPnl": 0,
+        "skipped": 22
+      }
+    },
+    "SMH": {
+      "baseline": {
+        "returnPct": 51.98785133838666,
+        "drawdown": 6.394465225579394,
+        "closed": 9,
+        "winRate": 66.66666666666666,
+        "realizedPnl": 519.8785133838664,
+        "openPnl": 0,
+        "skipped": 26
+      },
+      "candidate": {
+        "returnPct": 68.14334546212999,
+        "drawdown": 9.29120469062345,
+        "closed": 15,
+        "winRate": 60,
+        "realizedPnl": 681.4334546213003,
+        "openPnl": 0,
+        "skipped": 25
+      },
+      "stressed": {
+        "returnPct": 63.812304465477254,
+        "drawdown": 7.5291806498172615,
+        "closed": 14,
+        "winRate": 50,
+        "realizedPnl": 638.1230446547726,
+        "openPnl": 0,
+        "skipped": 26
+      }
+    }
+  },
+  "coinAblation": {
+    "baseline": {
+      "train": {
+        "returnPct": -31.377451848821593,
+        "drawdown": 37.679135641919764,
+        "closed": 9,
+        "winRate": 11.11111111111111,
+        "realizedPnl": -313.7745184882161,
+        "openPnl": 0,
+        "skipped": 6
+      },
+      "validation": {
+        "returnPct": -9.734276358480788,
+        "drawdown": 12.728204172876328,
+        "closed": 2,
+        "winRate": 0,
+        "realizedPnl": -97.34276358480773,
+        "openPnl": 0,
+        "skipped": 7
+      },
+      "holdout": {
+        "returnPct": -2.4384609381977396,
+        "drawdown": 6.99399106403298,
+        "closed": 2,
+        "winRate": 50,
+        "realizedPnl": -24.384609381977363,
+        "openPnl": 0,
+        "skipped": 2
+      }
+    },
+    "exitOnly": {
+      "train": {
+        "returnPct": -3.2186751458450735,
+        "drawdown": 14.41780314526886,
+        "closed": 9,
+        "winRate": 33.33333333333333,
+        "realizedPnl": -32.18675145845101,
+        "openPnl": 0,
+        "skipped": 6
+      },
+      "validation": {
+        "returnPct": -2.012584149307617,
+        "drawdown": 7.479508196721298,
+        "closed": 2,
+        "winRate": 0,
+        "realizedPnl": -20.125841493076177,
+        "openPnl": 0,
+        "skipped": 7
+      },
+      "holdout": {
+        "returnPct": 1.3862994359099101,
+        "drawdown": 6.005416503580636,
+        "closed": 2,
+        "winRate": 50,
+        "realizedPnl": 13.86299435909919,
+        "openPnl": 0,
+        "skipped": 2
+      }
+    },
+    "filtersOnly": {
+      "train": {
+        "returnPct": 22.420488603741195,
+        "drawdown": 19.295910618573927,
+        "closed": 11,
+        "winRate": 27.27272727272727,
+        "realizedPnl": 224.2048860374121,
+        "openPnl": 0,
+        "skipped": 18
+      },
+      "validation": {
+        "returnPct": -5.778612793529881,
+        "drawdown": 10.347172123601323,
+        "closed": 4,
+        "winRate": 25,
+        "realizedPnl": -57.78612793529871,
+        "openPnl": 0,
+        "skipped": 16
+      },
+      "holdout": {
+        "returnPct": -2.4384609381977396,
+        "drawdown": 6.99399106403298,
+        "closed": 2,
+        "winRate": 50,
+        "realizedPnl": -24.384609381977363,
+        "openPnl": 0,
+        "skipped": 6
+      }
+    },
+    "combined": {
+      "train": {
+        "returnPct": 5.205065309772028,
+        "drawdown": 13.149643805181741,
+        "closed": 12,
+        "winRate": 41.66666666666667,
+        "realizedPnl": 52.050653097719945,
+        "openPnl": 0,
+        "skipped": 17
+      },
+      "validation": {
+        "returnPct": 1.6855201799599318,
+        "drawdown": 9.444283877316323,
+        "closed": 4,
+        "winRate": 50,
+        "realizedPnl": 16.855201799599314,
+        "openPnl": 0,
+        "skipped": 16
+      },
+      "holdout": {
+        "returnPct": 1.3862994359099101,
+        "drawdown": 6.005416503580636,
+        "closed": 2,
+        "winRate": 50,
+        "realizedPnl": 13.86299435909919,
+        "openPnl": 0,
+        "skipped": 6
+      }
+    }
+  }
+}

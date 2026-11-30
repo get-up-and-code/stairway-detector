@@ -1,0 +1,852 @@
+{
+  "output": [
+    {
+      "symbol": "AMD",
+      "priceChange": -10.542349411493191,
+      "setups": 9,
+      "statuses": {
+        "Triggered": 5,
+        "Cancelled": 4
+      },
+      "reasons": {
+        "First eligible trigger while flat": 1,
+        "Trigger outside regular entry hours; no delayed entry": 4
+      },
+      "trades": [
+        {
+          "id": 1,
+          "setupId": 1,
+          "status": "Closed",
+          "entryIndex": 119,
+          "entryDate": "2026-01-13 11:00",
+          "entryPrice": 222.4,
+          "quantity": 4.496402877697841,
+          "entryFee": 0,
+          "initialStop": 206.71,
+          "currentStop": 226.71,
+          "initialRisk": 70.54856115107911,
+          "higherLows": [
+            {
+              "index": 111,
+              "price": 207.22,
+              "type": "low",
+              "confirmedAt": 112,
+              "reversalDistance": 1.4556934876888394,
+              "reversalAtr": 1.4556934876888394
+            },
+            {
+              "index": 118,
+              "price": 216.97,
+              "type": "low",
+              "confirmedAt": 119,
+              "reversalDistance": 2.2771768885138166,
+              "reversalAtr": 2.2771768885138166
+            },
+            {
+              "index": 155,
+              "price": 227.22,
+              "type": "low",
+              "confirmedAt": 158,
+              "reversalDistance": 2.6888712877702976,
+              "reversalAtr": 2.6888712877702976
+            },
+            {
+              "index": 165,
+              "price": 228.88,
+              "type": "low",
+              "confirmedAt": 166,
+              "reversalDistance": 2.5283046270901464,
+              "reversalAtr": 2.5283046270901464
+            }
+          ],
+          "stopHistory": [
+            {
+              "index": 119,
+              "price": 206.71,
+              "reason": "Initial HL1 stop"
+            },
+            {
+              "index": 159,
+              "price": 216.46,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 158,
+              "pivotIndex": 118
+            },
+            {
+              "index": 167,
+              "price": 226.71,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 166,
+              "pivotIndex": 155
+            }
+          ],
+          "flags": [
+            "Extended-hours stop fill assumed"
+          ],
+          "exitIndex": 176,
+          "exitDate": "2026-01-20 04:00",
+          "exitPrice": 224.74,
+          "exitFee": 0,
+          "pnl": 10.521582733812965,
+          "returnPct": 1.0521582733812964,
+          "rMultiple": 0.14913957934990466,
+          "exitReason": "Gap through stop"
+        }
+      ],
+      "skipped": [
+        {
+          "setupId": 3,
+          "index": 205,
+          "date": "2026-01-21 17:00",
+          "action": "Skipped",
+          "reason": "Trigger outside regular entry hours; no delayed entry"
+        },
+        {
+          "setupId": 4,
+          "index": 225,
+          "date": "2026-01-23 05:00",
+          "action": "Skipped",
+          "reason": "Trigger outside regular entry hours; no delayed entry"
+        },
+        {
+          "setupId": 6,
+          "index": 293,
+          "date": "2026-01-29 09:00",
+          "action": "Skipped",
+          "reason": "Trigger outside regular entry hours; no delayed entry"
+        },
+        {
+          "setupId": 8,
+          "index": 741,
+          "date": "2026-03-11 09:00",
+          "action": "Skipped",
+          "reason": "Trigger outside regular entry hours; no delayed entry"
+        }
+      ]
+    },
+    {
+      "symbol": "TSLA",
+      "priceChange": -23.200575815738965,
+      "setups": 12,
+      "statuses": {
+        "Cancelled": 9,
+        "Triggered": 3
+      },
+      "reasons": {
+        "First eligible trigger while flat": 2,
+        "Position active at candle open; no same-candle re-entry": 1
+      },
+      "trades": [
+        {
+          "id": 1,
+          "setupId": 2,
+          "status": "Closed",
+          "entryIndex": 202,
+          "entryDate": "2026-01-21 14:00",
+          "entryPrice": 430.31,
+          "quantity": 2.323906021240501,
+          "entryFee": 0,
+          "initialStop": 417.02,
+          "currentStop": 443.53,
+          "initialRisk": 30.884711022286304,
+          "higherLows": [
+            {
+              "index": 195,
+              "price": 417.53,
+              "type": "low",
+              "confirmedAt": 197,
+              "reversalDistance": 2.6986597121540883,
+              "reversalAtr": 2.6986597121540883
+            },
+            {
+              "index": 200,
+              "price": 420.06,
+              "type": "low",
+              "confirmedAt": 201,
+              "reversalDistance": 3.3038038847370657,
+              "reversalAtr": 3.3038038847370657
+            },
+            {
+              "index": 203,
+              "price": 430.29,
+              "type": "low",
+              "confirmedAt": 208,
+              "reversalDistance": 4.33195654810431,
+              "reversalAtr": 4.33195654810431
+            },
+            {
+              "index": 229,
+              "price": 444.04,
+              "type": "low",
+              "confirmedAt": 230,
+              "reversalDistance": 3.0690283461224284,
+              "reversalAtr": 3.0690283461224284
+            },
+            {
+              "index": 233,
+              "price": 445.3,
+              "type": "low",
+              "confirmedAt": 235,
+              "reversalDistance": 3.5633837097460015,
+              "reversalAtr": 3.5633837097460015
+            }
+          ],
+          "stopHistory": [
+            {
+              "index": 202,
+              "price": 417.02,
+              "reason": "Initial HL1 stop"
+            },
+            {
+              "index": 209,
+              "price": 419.55,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 208,
+              "pivotIndex": 200
+            },
+            {
+              "index": 231,
+              "price": 429.78,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 230,
+              "pivotIndex": 203
+            },
+            {
+              "index": 236,
+              "price": 443.53,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 235,
+              "pivotIndex": 229
+            }
+          ],
+          "flags": [
+            "Extended-hours stop fill assumed"
+          ],
+          "exitIndex": 240,
+          "exitDate": "2026-01-26 04:00",
+          "exitPrice": 443.53,
+          "exitFee": 0,
+          "pnl": 30.722037600799354,
+          "returnPct": 3.0722037600799355,
+          "rMultiple": 0.994732881866061,
+          "exitReason": "Trailing stop"
+        },
+        {
+          "id": 2,
+          "setupId": 7,
+          "status": "Closed",
+          "entryIndex": 342,
+          "entryDate": "2026-02-03 10:00",
+          "entryPrice": 427.98,
+          "quantity": 2.4083415991420143,
+          "entryFee": 0,
+          "initialStop": 419.1,
+          "currentStop": 419.1,
+          "initialRisk": 21.386073400381076,
+          "higherLows": [
+            {
+              "index": 332,
+              "price": 419.61,
+              "type": "low",
+              "confirmedAt": 333,
+              "reversalDistance": 4.383532251814911,
+              "reversalAtr": 4.383532251814911
+            },
+            {
+              "index": 342,
+              "price": 419.75,
+              "type": "low",
+              "confirmedAt": 343,
+              "reversalDistance": 3.3002748960270654,
+              "reversalAtr": 3.3002748960270654
+            }
+          ],
+          "stopHistory": [
+            {
+              "index": 342,
+              "price": 419.1,
+              "reason": "Initial HL1 stop"
+            }
+          ],
+          "flags": [],
+          "exitIndex": 344,
+          "exitDate": "2026-02-03 12:00",
+          "exitPrice": 419.1,
+          "exitFee": 0,
+          "pnl": -21.386073400381076,
+          "returnPct": -2.0748633113696893,
+          "rMultiple": -1,
+          "exitReason": "Initial stop"
+        }
+      ],
+      "skipped": [
+        {
+          "setupId": 3,
+          "index": 214,
+          "date": "2026-01-22 10:00",
+          "action": "Skipped",
+          "reason": "Position active at candle open; no same-candle re-entry"
+        }
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "priceChange": -13.62315778352966,
+      "setups": 12,
+      "statuses": {
+        "Triggered": 8,
+        "Cancelled": 4
+      },
+      "reasons": {
+        "First eligible trigger while flat": 2,
+        "Position active at candle open; no same-candle re-entry": 6
+      },
+      "trades": [
+        {
+          "id": 1,
+          "setupId": 1,
+          "status": "Closed",
+          "entryIndex": 202,
+          "entryDate": "2026-01-21 14:00",
+          "entryPrice": 183.79,
+          "quantity": 5.440992437020513,
+          "entryFee": 0,
+          "initialStop": 177.44,
+          "currentStop": 189.34,
+          "initialRisk": 34.550301975080224,
+          "higherLows": [
+            {
+              "index": 195,
+              "price": 177.95,
+              "type": "low",
+              "confirmedAt": 197,
+              "reversalDistance": 1.2128601924092972,
+              "reversalAtr": 1.2128601924092972
+            },
+            {
+              "index": 200,
+              "price": 179.2,
+              "type": "low",
+              "confirmedAt": 201,
+              "reversalDistance": 1.5539309317178596,
+              "reversalAtr": 1.5539309317178596
+            },
+            {
+              "index": 204,
+              "price": 182.9,
+              "type": "low",
+              "confirmedAt": 208,
+              "reversalDistance": 1.6980305033436964,
+              "reversalAtr": 1.6980305033436964
+            },
+            {
+              "index": 224,
+              "price": 183.5,
+              "type": "low",
+              "confirmedAt": 226,
+              "reversalDistance": 1.0081121812575122,
+              "reversalAtr": 1.0081121812575122
+            },
+            {
+              "index": 240,
+              "price": 185.68,
+              "type": "low",
+              "confirmedAt": 244,
+              "reversalDistance": 1.0039271305565716,
+              "reversalAtr": 1.0039271305565716
+            },
+            {
+              "index": 249,
+              "price": 185.98,
+              "type": "low",
+              "confirmedAt": 256,
+              "reversalDistance": 1.0096080111603527,
+              "reversalAtr": 1.0096080111603527
+            },
+            {
+              "index": 268,
+              "price": 188.12,
+              "type": "low",
+              "confirmedAt": 271,
+              "reversalDistance": 0.9127500266924676,
+              "reversalAtr": 0.9127500266924676
+            },
+            {
+              "index": 279,
+              "price": 189.85,
+              "type": "low",
+              "confirmedAt": 280,
+              "reversalDistance": 1.099644988720538,
+              "reversalAtr": 1.099644988720538
+            },
+            {
+              "index": 287,
+              "price": 190,
+              "type": "low",
+              "confirmedAt": 292,
+              "reversalDistance": 1.220419061911679,
+              "reversalAtr": 1.220419061911679
+            }
+          ],
+          "stopHistory": [
+            {
+              "index": 202,
+              "price": 177.44,
+              "reason": "Initial HL1 stop"
+            },
+            {
+              "index": 209,
+              "price": 178.69,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 208,
+              "pivotIndex": 200
+            },
+            {
+              "index": 227,
+              "price": 182.39,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 226,
+              "pivotIndex": 204
+            },
+            {
+              "index": 245,
+              "price": 182.99,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 244,
+              "pivotIndex": 224
+            },
+            {
+              "index": 257,
+              "price": 185.17,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 256,
+              "pivotIndex": 240
+            },
+            {
+              "index": 272,
+              "price": 185.47,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 271,
+              "pivotIndex": 249
+            },
+            {
+              "index": 281,
+              "price": 187.61,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 280,
+              "pivotIndex": 268
+            },
+            {
+              "index": 293,
+              "price": 189.34,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 292,
+              "pivotIndex": 279
+            }
+          ],
+          "flags": [],
+          "exitIndex": 294,
+          "exitDate": "2026-01-29 10:00",
+          "exitPrice": 189.34,
+          "exitFee": 0,
+          "pnl": 30.197508025463907,
+          "returnPct": 3.019750802546391,
+          "rMultiple": 0.8740157480314986,
+          "exitReason": "Trailing stop"
+        },
+        {
+          "id": 2,
+          "setupId": 8,
+          "status": "Closed",
+          "entryIndex": 534,
+          "entryDate": "2026-02-20 10:00",
+          "entryPrice": 189.67,
+          "quantity": 5.43152585029506,
+          "entryFee": 0,
+          "initialStop": 185.28,
+          "currentStop": 189.06,
+          "initialRisk": 23.84439848279524,
+          "higherLows": [
+            {
+              "index": 520,
+              "price": 185.79,
+              "type": "low",
+              "confirmedAt": 523,
+              "reversalDistance": 1.332555726891141,
+              "reversalAtr": 1.332555726891141
+            },
+            {
+              "index": 533,
+              "price": 185.94,
+              "type": "low",
+              "confirmedAt": 534,
+              "reversalDistance": 1.0779801610462978,
+              "reversalAtr": 1.0779801610462978
+            },
+            {
+              "index": 551,
+              "price": 189.57,
+              "type": "low",
+              "confirmedAt": 555,
+              "reversalDistance": 1.581701326267843,
+              "reversalAtr": 1.581701326267843
+            },
+            {
+              "index": 588,
+              "price": 192.98,
+              "type": "low",
+              "confirmedAt": 589,
+              "reversalDistance": 1.0975319209572443,
+              "reversalAtr": 1.0975319209572443
+            }
+          ],
+          "stopHistory": [
+            {
+              "index": 534,
+              "price": 185.28,
+              "reason": "Initial HL1 stop"
+            },
+            {
+              "index": 556,
+              "price": 185.43,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 555,
+              "pivotIndex": 533
+            },
+            {
+              "index": 590,
+              "price": 189.06,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 589,
+              "pivotIndex": 551
+            }
+          ],
+          "flags": [
+            "Extended-hours stop fill assumed"
+          ],
+          "exitIndex": 597,
+          "exitDate": "2026-02-26 09:00",
+          "exitPrice": 189.06,
+          "exitFee": 0,
+          "pnl": -3.3132307686799063,
+          "returnPct": -0.32161121948646876,
+          "rMultiple": -0.13895216400910868,
+          "exitReason": "Trailing stop"
+        }
+      ],
+      "skipped": [
+        {
+          "setupId": 2,
+          "index": 226,
+          "date": "2026-01-23 06:00",
+          "action": "Skipped",
+          "reason": "Position active at candle open; no same-candle re-entry"
+        },
+        {
+          "setupId": 3,
+          "index": 226,
+          "date": "2026-01-23 06:00",
+          "action": "Skipped",
+          "reason": "Position active at candle open; no same-candle re-entry"
+        },
+        {
+          "setupId": 4,
+          "index": 262,
+          "date": "2026-01-27 10:00",
+          "action": "Skipped",
+          "reason": "Position active at candle open; no same-candle re-entry"
+        },
+        {
+          "setupId": 5,
+          "index": 272,
+          "date": "2026-01-28 04:00",
+          "action": "Skipped",
+          "reason": "Position active at candle open; no same-candle re-entry"
+        },
+        {
+          "setupId": 6,
+          "index": 293,
+          "date": "2026-01-29 09:00",
+          "action": "Skipped",
+          "reason": "Position active at candle open; no same-candle re-entry"
+        },
+        {
+          "setupId": 9,
+          "index": 578,
+          "date": "2026-02-25 06:00",
+          "action": "Skipped",
+          "reason": "Position active at candle open; no same-candle re-entry"
+        }
+      ]
+    },
+    {
+      "symbol": "SPY",
+      "priceChange": -8.092940541958804,
+      "setups": 8,
+      "statuses": {
+        "Triggered": 4,
+        "Cancelled": 4
+      },
+      "reasons": {
+        "First eligible trigger while flat": 1,
+        "Position active at candle open; no same-candle re-entry": 1,
+        "Trigger outside regular entry hours; no delayed entry": 2
+      },
+      "trades": [
+        {
+          "id": 1,
+          "setupId": 1,
+          "status": "Closed",
+          "entryIndex": 106,
+          "entryDate": "2026-01-12 14:00",
+          "entryPrice": 695.95,
+          "quantity": 1.4368848336805804,
+          "entryFee": 0,
+          "initialStop": 687.77,
+          "currentStop": 688.38,
+          "initialRisk": 11.75371793950724,
+          "higherLows": [
+            {
+              "index": 74,
+              "price": 688.28,
+              "type": "low",
+              "confirmedAt": 76,
+              "reversalDistance": 1.2471253974774417,
+              "reversalAtr": 1.2471253974774417
+            },
+            {
+              "index": 96,
+              "price": 688.89,
+              "type": "low",
+              "confirmedAt": 99,
+              "reversalDistance": 1.4252837066629571,
+              "reversalAtr": 1.4252837066629571
+            },
+            {
+              "index": 111,
+              "price": 693.87,
+              "type": "low",
+              "confirmedAt": 116,
+              "reversalDistance": 1.1497084293046118,
+              "reversalAtr": 1.1497084293046118
+            }
+          ],
+          "stopHistory": [
+            {
+              "index": 106,
+              "price": 687.77,
+              "reason": "Initial HL1 stop"
+            },
+            {
+              "index": 117,
+              "price": 688.38,
+              "reason": "Second-most-recent confirmed higher low",
+              "confirmedAt": 116,
+              "pivotIndex": 96
+            }
+          ],
+          "flags": [],
+          "exitIndex": 134,
+          "exitDate": "2026-01-14 10:00",
+          "exitPrice": 688.38,
+          "exitFee": 0,
+          "pnl": -10.877218190962065,
+          "returnPct": -1.0877218190962066,
+          "rMultiple": -0.9254278728606344,
+          "exitReason": "Trailing stop"
+        }
+      ],
+      "skipped": [
+        {
+          "setupId": 2,
+          "index": 116,
+          "date": "2026-01-13 08:00",
+          "action": "Skipped",
+          "reason": "Position active at candle open; no same-candle re-entry"
+        },
+        {
+          "setupId": 3,
+          "index": 208,
+          "date": "2026-01-22 04:00",
+          "action": "Skipped",
+          "reason": "Trigger outside regular entry hours; no delayed entry"
+        },
+        {
+          "setupId": 4,
+          "index": 245,
+          "date": "2026-01-26 09:00",
+          "action": "Skipped",
+          "reason": "Trigger outside regular entry hours; no delayed entry"
+        }
+      ]
+    }
+  ],
+  "mixedPositiveAll": 0,
+  "stress": {
+    "peakSource": "body",
+    "confirmation": "close",
+    "period": 14,
+    "multiplier": 1,
+    "exit": "trailing",
+    "min": 0.9336,
+    "mean": 1.5581,
+    "results": [
+      {
+        "symbol": "AMD",
+        "returnPct": 1.0522,
+        "closed": 1,
+        "wins": 1,
+        "losses": 0,
+        "openPnl": 0,
+        "drawdown": 5.161
+      },
+      {
+        "symbol": "TSLA",
+        "returnPct": 0.9336,
+        "closed": 2,
+        "wins": 1,
+        "losses": 1,
+        "openPnl": 0,
+        "drawdown": 3.912
+      },
+      {
+        "symbol": "NVDA",
+        "returnPct": 2.6884,
+        "closed": 2,
+        "wins": 1,
+        "losses": 1,
+        "openPnl": 0,
+        "drawdown": 5.973
+      },
+      {
+        "symbol": "SPY",
+        "returnPct": -1.0877,
+        "closed": 1,
+        "wins": 0,
+        "losses": 1,
+        "openPnl": 0,
+        "drawdown": 1.0877
+      }
+    ],
+    "stress": [
+      {
+        "symbol": "AMD",
+        "returnPct": 0.9108,
+        "closedPnl": 9.1078,
+        "openPnl": 0,
+        "closed": 1,
+        "wins": 1,
+        "losses": 0,
+        "winRate": 100,
+        "drawdown": 5.2274,
+        "profitFactor": null,
+        "setups": 9,
+        "skipped": 4,
+        "flagged": 1,
+        "trades": [
+          {
+            "entry": "2026-01-13 11:00",
+            "exit": "2026-01-20 04:00",
+            "entryPrice": 222.5112,
+            "exitPrice": 224.62763,
+            "pnl": 9.1078,
+            "reason": "Gap through stop",
+            "flags": [
+              "Extended-hours stop fill assumed"
+            ]
+          }
+        ]
+      },
+      {
+        "symbol": "TSLA",
+        "returnPct": 0.6514,
+        "closedPnl": 6.5138,
+        "openPnl": 0,
+        "closed": 2,
+        "wins": 1,
+        "losses": 1,
+        "winRate": 50,
+        "drawdown": 4.1136,
+        "profitFactor": 1.2861,
+        "setups": 12,
+        "skipped": 1,
+        "flagged": 1,
+        "trades": [
+          {
+            "entry": "2026-01-21 14:00",
+            "exit": "2026-01-26 04:00",
+            "entryPrice": 430.525155,
+            "exitPrice": 443.308235,
+            "pnl": 29.28,
+            "reason": "Trailing stop",
+            "flags": [
+              "Extended-hours stop fill assumed"
+            ]
+          },
+          {
+            "entry": "2026-02-03 10:00",
+            "exit": "2026-02-03 12:00",
+            "entryPrice": 428.19399,
+            "exitPrice": 418.89045000000004,
+            "pnl": -22.7663,
+            "reason": "Initial stop",
+            "flags": []
+          }
+        ]
+      },
+      {
+        "symbol": "NVDA",
+        "returnPct": 2.4013,
+        "closedPnl": 24.013,
+        "openPnl": 0,
+        "closed": 2,
+        "wins": 1,
+        "losses": 1,
+        "winRate": 50,
+        "drawdown": 6.0389,
+        "profitFactor": 6.0626,
+        "setups": 12,
+        "skipped": 6,
+        "flagged": 1,
+        "trades": [
+          {
+            "entry": "2026-01-21 14:00",
+            "exit": "2026-01-29 10:00",
+            "entryPrice": 183.881895,
+            "exitPrice": 189.24533000000002,
+            "pnl": 28.7562,
+            "reason": "Trailing stop",
+            "flags": []
+          },
+          {
+            "entry": "2026-02-20 10:00",
+            "exit": "2026-02-26 09:00",
+            "entryPrice": 189.76483499999998,
+            "exitPrice": 188.96547,
+            "pnl": -4.7432,
+            "reason": "Trailing stop",
+            "flags": [
+              "Extended-hours stop fill assumed"
+            ]
+          }
+        ]
+      },
+      {
+        "symbol": "SPY",
+        "returnPct": 0,
+        "closedPnl": 0,
+        "openPnl": 0,
+        "closed": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": null,
+        "drawdown": 0,
+        "profitFactor": null,
+        "setups": 8,
+        "skipped": 4,
+        "flagged": 0,
+        "trades": []
+      }
+    ]
+  }
+}
