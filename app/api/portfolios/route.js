@@ -9,10 +9,11 @@ import { scanPortfolio } from '@/lib/portfolio-monitor.mjs';
 import {loadEarningsInputs} from '@/lib/storage/earnings-inputs.mjs';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-async function response(store, presets, run) {
+async function response(store, presets, run, selection = {}) {
   return Response.json({
     ...(await store.snapshot(run)),
-    presets: await presets.list()
+    presets: await presets.list(),
+    ...selection
   }, {
     headers: {
       'Cache-Control': 'no-store'
@@ -47,6 +48,22 @@ async function handleGET(request) {
     });
   }
 }
+function validateTestRange(body){
+  validateRange('TSLA',body.warmupFrom,body.endDate);
+  validateRange('TSLA',body.startDate,body.endDate);
+  if(body.warmupFrom>body.startDate)throw new PresetError('Warmup must begin on or before the test start.');
+  if(body.endDate>marketTime(new Date().toISOString()).slice(0,10))throw new PresetError('Test through must be today or earlier.');
+}
+async function runTest(cache,store,version,body){
+  const datasets={};let count=0;
+  for(const symbol of version.symbols){
+    const data=await loadMarketData({cache,symbol,from:body.warmupFrom,to:body.endDate,key:process.env.FMP_API_KEY});
+    datasets[symbol]=data.bars;count+=data.bars.length;
+    if(count>250000)throw new PresetError('Use a narrower range or fewer symbols (250,000 input candles maximum).');
+  }
+  const earningsInputs=await loadEarningsInputs({definition:version,from:body.startDate,to:body.endDate});
+  return store.saveRun(version,body.warmupFrom,body.startDate,body.endDate,datasets,earningsInputs);
+}
 async function handlePOST(request) {
   try {
     const text = await request.text();
@@ -61,31 +78,22 @@ async function handlePOST(request) {
     const cache = getCandleCache(),
       presets = PresetStore(cache.db),
       store = PortfolioStore(cache.db);
-    let run;
-    if (body.action === 'saveDraft') await store.saveDraft(body);else if (body.action === 'freeze') await store.freeze(body.id);else if (body.action === 'run') {
+    let run,selectedDraftId,selectedVersionId;
+    if(body.action==='copyVersion'){
+      if(!Number.isSafeInteger(body.versionId)||body.versionId<1)throw new PresetError('Choose a portfolio version.');
+      selectedDraftId=(await store.copyVersion(body.versionId)).id;
+    }else if(body.action==='saveVersion'){
+      await cache.db.exec('BEGIN IMMEDIATE');
+      try{
+        const draft=await store.saveDraft(body);
+        selectedDraftId=draft.id;selectedVersionId=(await store.ensureVersion(draft.id)).id;
+        await cache.db.exec('COMMIT');
+      }catch(error){await cache.db.exec('ROLLBACK');throw error;}
+    }else if (body.action === 'saveDraft') await store.saveDraft(body);else if (body.action === 'freeze') await store.freeze(body.id);else if (body.action === 'run') {
       const v = await store.version(body.versionId);
       if (!v) throw new PresetError('Select a frozen portfolio version.', 404);
-      validateRange(v.symbols[0], body.warmupFrom, body.endDate);
-      validateRange(v.symbols[0], body.startDate, body.endDate);
-      if (body.warmupFrom > body.startDate) throw new PresetError('Warmup must begin on or before the test start.');
-      const today = marketTime(new Date().toISOString()).slice(0, 10);
-      if (body.endDate > today) throw new PresetError('Test through must be today or earlier.');
-      const datasets = {};
-      let count = 0;
-      for (const symbol of v.symbols) {
-        const data = await loadMarketData({
-          cache,
-          symbol,
-          from: body.warmupFrom,
-          to: body.endDate,
-          key: process.env.FMP_API_KEY
-        });
-        datasets[symbol] = data.bars;
-        count += data.bars.length;
-        if (count > 250000) throw new PresetError('Use a narrower range or fewer symbols (250,000 input candles maximum).');
-      }
-      const earningsInputs=await loadEarningsInputs({definition:v,from:body.startDate,to:body.endDate});
-      run = (await store.saveRun(v, body.warmupFrom, body.startDate, body.endDate, datasets, earningsInputs)).id;
+      validateTestRange(body);
+      run=(await runTest(cache,store,v,body)).id;
     } else if (body.action === 'deploy') await store.deploy(body.versionId, body.warmupFrom);else if (body.action === 'monitor') await store.setEnabled(body.enabled);else if (body.action === 'scan') {
       if (!(await store.control()).version_id) throw new PresetError('Deploy a portfolio first.');
       await scanPortfolio({
@@ -93,7 +101,7 @@ async function handlePOST(request) {
         force: true
       });
     } else if (body.action === 'acknowledge') await store.acknowledge(body.ids);else throw new PresetError('Unknown portfolio action.');
-    return await response(store, presets, run);
+    return await response(store, presets, run, {selectedDraftId,selectedVersionId});
   } catch (error) {
     return Response.json({
       error: error.status ? error.message : 'Unable to update portfolio.'

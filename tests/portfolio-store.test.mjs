@@ -160,3 +160,18 @@ test('setup activity retains lifecycle history beyond the recent journal and sco
  const snapshot=store.snapshot();assert.equal(snapshot.events.length,300);
  assert.deepEqual(snapshot.activity.map(e=>e.kind),['Cancelled','Armed']);
 });
+
+
+test('editing a version preserves its exact rules after preset changes and deletion',t=>{
+ const {store,presets,preset,version}=fixture(t);
+ const original=version.definition_json,hash=version.hash;
+ presets.save({id:preset.id,name:'Changed preset',config:{...defaults,reversal:5},execution:{...backtestDefaults,slippageBps:100}});
+ const copy=store.copyVersion(version.id);
+ assert.deepEqual(copy.config,version.config);assert.deepEqual(copy.execution,version.execution);assert.equal(copy.sourceVersionId,version.id);
+ presets.remove(preset.id);
+ const saved=store.saveDraft({id:copy.id,name:copy.name,presetId:copy.presetId,symbols:copy.symbols,startingCapital:copy.execution.startingCapital,maximumPositions:copy.maximumPositions,allocationMode:copy.allocationMode==='full-cash'?'fixed-slots':copy.allocationMode,entryTiming:copy.entryTiming??'trigger',earningsDaysBefore:2,config:copy.config,execution:copy.execution});
+ const first=store.ensureVersion(saved.id),again=store.ensureVersion(saved.id);
+ assert.equal(first.id,again.id);assert.deepEqual(first.config,version.config);assert.equal(first.earningsDaysBefore,2);
+ assert.equal(store.version(version.id).definition_json,original);assert.equal(store.version(version.id).hash,hash);
+ assert.throws(()=>store.copyVersion(99999),e=>e.status===404);
+});

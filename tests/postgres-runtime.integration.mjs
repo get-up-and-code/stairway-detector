@@ -133,3 +133,17 @@ test('Postgres earnings policy reconciles a paused position exit exactly once',(
  assert.equal((await tick()).ok,true);assert.equal(api.submitted.filter(o=>o.side==='sell').length,1);
  assert.ok((await store.trades())[0].earningsExit);
 }));
+
+
+test('Postgres edit-a-copy preserves frozen rules and reuses an unchanged saved version',()=>withStorage(cache,async()=>{
+ const v=await version(),store=portfolioStore(cache.db),presets=presetStore(cache.db);
+ await presets.save({id:v.presetId,name:'Changed original',config:{...defaults,reversal:5},execution:{...backtestDefaults,slippageBps:100}});
+ const copy=await store.copyVersion(v.id);
+ assert.deepEqual(copy.config,v.config);assert.deepEqual(copy.execution,v.execution);
+ await presets.remove(v.presetId);
+ await cache.db.exec('BEGIN IMMEDIATE');
+ const saved=await store.saveDraft({id:copy.id,name:copy.name,presetId:copy.presetId,symbols:copy.symbols,startingCapital:copy.execution.startingCapital,maximumPositions:copy.maximumPositions,allocationMode:copy.allocationMode,entryTiming:copy.entryTiming,earningsDaysBefore:2,config:copy.config,execution:copy.execution});
+ const updated=await store.ensureVersion(saved.id);await cache.db.exec('COMMIT');
+ assert.equal((await store.ensureVersion(saved.id)).id,updated.id);assert.deepEqual(updated.config,v.config);assert.equal(updated.sourceVersionId,v.id);
+ assert.equal((await store.version(v.id)).definition_json,v.definition_json);
+}));
