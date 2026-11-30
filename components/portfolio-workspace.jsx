@@ -35,7 +35,7 @@ export default function PortfolioWorkspace({onUseVersion}) {
   }
   async function request(body){
     const response=await fetch('/api/portfolios',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    const next=await response.json();if(!response.ok)throw Error(next.error);setData(next);return next;
+    const next=await response.json();if(!response.ok)throw Error(next.error);if(next.versions)setData(next);return next;
   }
   async function editCopy(version){
     setBusy(true);setError('');try{
@@ -43,15 +43,23 @@ export default function PortfolioWorkspace({onUseVersion}) {
       const draft=next.drafts.find(d=>d.id===next.selectedDraftId);openDraft(draft);
     }catch(e){setError(e.message);}finally{setBusy(false);}
   }
-  async function save(test=false){
+  async function save(){
     setBusy(true);setError('');try{
       const next=await request({...form,id:draftIdentity.current||undefined,startingCapital:Number(form.startingCapital),maximumPositions:Number(form.maximumPositions),
         action:'saveVersion'});
       const draft=next.drafts.find(d=>d.id===next.selectedDraftId),nextForm=portfolioForm(draft);
       draftIdentity.current=draft.id;setForm(nextForm);setSavedSignature(portfolioEditSignature(nextForm));setVersionId(next.selectedVersionId);
-      if(test){const tested=await request({action:'run',versionId:next.selectedVersionId,warmupFrom:warmup,startDate:dateRange.from,endDate:dateRange.to});if(tested.run)setCurrentRun(tested.run);}
+
     }catch(e){setError(e.message);}finally{setBusy(false);}
   }
+  async function preview(){
+    setBusy(true);setError('');try{
+      const next=await request({...form,id:draftIdentity.current||undefined,startingCapital:Number(form.startingCapital),maximumPositions:Number(form.maximumPositions),
+        action:'preview',warmupFrom:warmup,startDate:dateRange.from,endDate:dateRange.to});
+      setCurrentRun({...next.run,signature});
+    }catch(e){setError(e.message);}finally{setBusy(false);}
+  }
+  const numberOf=id=>data?.versions.find(version=>version.id===id)?.versionNumber??'—';
   function change(key,value){setForm(current=>({...current,[key]:value}));}
   function changeConfig(key,value){setForm(current=>({...current,config:{...current.config,[key]:value}}));}
   function changeExecution(key,value){setForm(current=>({...current,execution:{...current.execution,[key]:value}}));}
@@ -67,17 +75,17 @@ export default function PortfolioWorkspace({onUseVersion}) {
       <div className="workspace-heading"><div><h2>Your portfolios</h2><p>Open a saved portfolio or start with a copy of an existing version.</p></div><Button onClick={()=>openDraft(null)}><Plus size={16}/> New portfolio</Button></div>
       {form.id&&dirty&&<div className="resume-edit"><span>You have unsaved edits to {form.name}.</span><button className="text-action" onClick={()=>setEditing(true)}>Resume editing</button></div>}
       <div className="portfolio-library">{groups.map(group=>{const version=group.latest;return <article className="portfolio-card" key={group.id}>
-        <div className="portfolio-card-title"><h3>{version.name}</h3>{group.versions.some(v=>v.id===runningId)&&<span className="status-label">Paper trading uses v{runningId}</span>}</div>
-        <p>{version.symbols.length} symbols · v{version.id} · ${version.execution.startingCapital.toLocaleString()} budget</p>
+        <div className="portfolio-card-title"><h3>{version.name}</h3>{group.versions.some(v=>v.id===runningId)&&<span className="status-label">Paper trading uses v{numberOf(runningId)}</span>}</div>
+        <p>{version.symbols.length} symbols · v{version.versionNumber} · ${version.execution.startingCapital.toLocaleString()} budget</p>
         <div className="card-action"><Button variant="outline" disabled={busy} onClick={()=>editCopy(version)}>Edit a copy <ArrowRight size={15}/></Button></div>
-        <details className="quiet-disclosure"><summary>Version history</summary>{group.versions.map(v=><div className="version-row" key={v.id}><span>v{v.id} · {new Date(v.created_at).toLocaleDateString()}{v.id===runningId?' · Paper trading':''}</span><button className="text-action" disabled={busy} onClick={()=>editCopy(v)}>Edit a copy</button></div>)}</details>
+        <details className="quiet-disclosure"><summary>Version history</summary>{group.versions.map(v=><div className="version-row" key={v.id}><span>v{v.versionNumber} · {new Date(v.created_at).toLocaleDateString()}{v.id===runningId?' · Paper trading':''}</span><button className="text-action" disabled={busy} onClick={()=>editCopy(v)}>Edit a copy</button></div>)}</details>
       </article>;})}</div>
-      {data.drafts.length>0&&<details className="panel editor-panel"><summary>Saved drafts</summary>{data.drafts.map(draft=><div className="library-row" key={draft.id}><div><strong>{draft.name}</strong><span>{draft.symbols.length} symbols{draft.sourceVersionId?` · Based on v${draft.sourceVersionId}`:''}</span></div><Button variant="ghost" onClick={()=>openDraft(draft,data.versions.find(v=>v.draft_id===draft.id))}>Open draft <ArrowRight size={15}/></Button></div>)}</details>}
+      {data.drafts.length>0&&<details className="panel editor-panel"><summary>Saved drafts</summary>{data.drafts.map(draft=><div className="library-row" key={draft.id}><div><strong>{draft.name}</strong><span>{draft.symbols.length} symbols{draft.sourceVersionId?` · Based on v${numberOf(draft.sourceVersionId)}`:''}</span></div><Button variant="ghost" onClick={()=>openDraft(draft,data.versions.find(v=>v.draft_id===draft.id))}>Open draft <ArrowRight size={15}/></Button></div>)}</details>}
     </>:<>
-      <div className="editor-heading"><button className="text-action" disabled={busy} onClick={()=>setEditing(false)}><ArrowLeft size={15}/> All portfolios</button><span className="muted">{dirty?'Unsaved changes':selectedVersion?`Saved as v${versionId}`:'Saved draft'}</span></div>
-      <div className="workspace-heading"><div><h2>{form.name||'New portfolio'}</h2><p>{data.drafts.find(d=>d.id===form.id)?.sourceVersionId?`Editing a copy of v${data.drafts.find(d=>d.id===form.id).sourceVersionId}. Your running portfolio is unchanged.`:'Edit settings, then test the portfolio.'}</p></div>
-        <Button variant="outline" disabled={busy||!versionMatches} onClick={()=>onUseVersion(selectedVersion,warmup)}>{versionId?`Use v${versionId} for paper trading`:'Use for paper trading'} <ArrowRight size={15}/></Button></div>
-      {!versionMatches&&<p className="subtle-note">Save or backtest your changes before selecting this portfolio for paper trading.</p>}
+      <div className="editor-heading"><button className="text-action" disabled={busy} onClick={()=>setEditing(false)}><ArrowLeft size={15}/> All portfolios</button><span className="muted">{dirty?'Unsaved changes':selectedVersion?`Saved as v${numberOf(versionId)}`:'Saved draft'}</span></div>
+      <div className="workspace-heading"><div><h2>{form.name||'New portfolio'}</h2><p>{data.drafts.find(d=>d.id===form.id)?.sourceVersionId?`Editing a copy of v${numberOf(data.drafts.find(d=>d.id===form.id).sourceVersionId)}. Your running portfolio is unchanged.`:'Edit settings, then test the portfolio.'}</p></div>
+        <Button variant="outline" disabled={busy||!versionMatches} onClick={()=>onUseVersion(selectedVersion,warmup)}>{versionId?`Use v${numberOf(versionId)} for paper trading`:'Use for paper trading'} <ArrowRight size={15}/></Button></div>
+      {!versionMatches&&<p className="subtle-note">Save a version before selecting these settings for paper trading.</p>}
       <nav className="monitor-navigation" aria-label="Portfolio views">{[['edit','Settings'],['test','Backtest']].map(([key,title])=><button key={key} aria-pressed={tab===key} onClick={()=>setTab(key)}>{title}</button>)}</nav>
       <div hidden={tab!=='edit'}><section className="panel editor-panel"><fieldset disabled={busy}>
         <div className="form-grid"><label>Portfolio name<input aria-label="Portfolio name" maxLength={80} value={form.name} onChange={e=>change('name',e.target.value)}/></label>
@@ -95,10 +103,10 @@ export default function PortfolioWorkspace({onUseVersion}) {
           {[['limitBuffer','Limit above trigger ($)'],['commissionBps','Commission / side (bps)'],['slippageBps','Slippage / side (bps)']].map(([key,title])=><label key={key}>{title}<input type="number" min="0" step="0.01" value={form.execution[key]} onChange={e=>changeExecution(key,e.target.value===''?'':Number(e.target.value))}/></label>)}
           {[['reentryAtClose','Re-entry after an exit'],['overnightAtClose','Overnight catch-up']].map(([key,title])=><label key={key}>{title}<select value={String(form.execution[key])} onChange={e=>changeExecution(key,e.target.value==='true')}><option value="false">Off</option><option value="true">At an eligible candle close</option></select></label>)}
         </div><p className="subtle-note">Historical tests use hourly prices and modeled fills. Paper trading uses actual broker fills and minute-close stop confirmation.</p></details>
-      </fieldset><div className="editor-footer"><span className="muted">Changes are saved as a new version.</span><div><Button variant="outline" disabled={busy||!valid||!dirty&&versionMatches} onClick={()=>save()}>{busy?'Saving…':'Save changes'}</Button><Button disabled={busy||!valid} onClick={()=>setTab('test')}>Backtest <ArrowRight size={15}/></Button></div></div></section></div>
-      <div hidden={tab!=='test'}><section className="panel editor-panel"><div className="workspace-heading"><div><h2>Backtest</h2><p>Test the current settings against historical prices.</p></div></div><fieldset disabled={busy} className="form-grid"><label>From<input aria-label="Portfolio test from" type="date" value={dateRange.from} onChange={e=>{setDateRange(r=>({...r,from:e.target.value}));if(e.target.value<warmup)setWarmup(e.target.value);}}/></label><label>Through<input aria-label="Portfolio test through" type="date" value={dateRange.to} onChange={e=>setDateRange(r=>({...r,to:e.target.value}))}/></label></fieldset><details className="quiet-disclosure"><summary>Advanced test settings</summary><label>Warmup from<input aria-label="Portfolio warmup from" type="date" value={warmup} onChange={e=>setWarmup(e.target.value)}/></label><p className="subtle-note">Earlier candles initialize the strategy. No trades are taken before the test start.</p></details><div className="editor-footer"><span className="muted">Settings and inputs are saved with each test.</span><Button disabled={busy||!valid} onClick={()=>save(true)}>{busy?'Running backtest…':'Run backtest'}</Button></div></section>
-        {currentRun&&<><p className="subtle-note" role="status">Results for v{currentRun.versionId}{!versionMatches||currentRun.versionId!==versionId?' · Current settings differ from this test.':''}</p><PortfolioResults result={currentRun.result} title="Backtest results"/></>}
-        <details className="panel editor-panel"><summary>Saved backtests</summary><div className="saved-tests">{data.runs.filter(run=>versionsForDraft.some(v=>v.id===run.versionId)||run.versionId===versionId).map(run=><div className="version-row" key={run.id}><button className="text-action" disabled={busy} onClick={()=>{setBusy(true);refresh(run.id).catch(e=>setError(e.message)).finally(()=>setBusy(false));}}>v{run.versionId} · {run.startDate} to {run.endDate}</button><a className="text-action" href={`/api/portfolios/export?run=${run.id}`}>Export</a></div>)}{!data.runs.some(run=>versionsForDraft.some(v=>v.id===run.versionId)||run.versionId===versionId)&&<p className="subtle-note">No saved tests for this portfolio yet.</p>}</div></details>
+      </fieldset><div className="editor-footer"><span className="muted">Only saving creates a portfolio version.</span><div><Button variant="outline" disabled={busy||!valid||!dirty&&versionMatches} onClick={()=>save()}>{busy?'Working…':'Save new version'}</Button><Button disabled={busy||!valid} onClick={()=>setTab('test')}>Backtest <ArrowRight size={15}/></Button></div></div></section></div>
+      <div hidden={tab!=='test'}><section className="panel editor-panel"><div className="workspace-heading"><div><h2>Backtest</h2><p>Test the current settings against historical prices.</p></div></div><fieldset disabled={busy} className="form-grid"><label>From<input aria-label="Portfolio test from" type="date" value={dateRange.from} onChange={e=>{setDateRange(r=>({...r,from:e.target.value}));if(e.target.value<warmup)setWarmup(e.target.value);}}/></label><label>Through<input aria-label="Portfolio test through" type="date" value={dateRange.to} onChange={e=>setDateRange(r=>({...r,to:e.target.value}))}/></label></fieldset><details className="quiet-disclosure"><summary>Advanced test settings</summary><label>Warmup from<input aria-label="Portfolio warmup from" type="date" value={warmup} onChange={e=>setWarmup(e.target.value)}/></label><p className="subtle-note">Earlier candles initialize the strategy. No trades are taken before the test start.</p></details><div className="editor-footer"><span className="muted">Backtests do not save settings or create versions.</span><div><Button variant="outline" disabled={busy||!valid||!dirty&&versionMatches} onClick={()=>save()}>Save new version</Button><Button disabled={busy||!valid} onClick={preview}>{busy?'Running backtest…':'Run backtest'}</Button></div></div></section>
+        {currentRun&&<><p className="subtle-note" role="status">{currentRun.preview?'Backtest preview':`Results for v${currentRun.versionNumber??numberOf(currentRun.versionId)}`}{(currentRun.preview?currentRun.signature!==signature:!versionMatches||currentRun.versionId!==versionId)?' · Settings have changed since this test.':''}</p><PortfolioResults result={currentRun.result} title="Backtest results"/></>}
+        <details className="panel editor-panel"><summary>Saved backtests</summary><div className="saved-tests">{data.runs.filter(run=>versionsForDraft.some(v=>v.id===run.versionId)||run.versionId===versionId).map(run=><div className="version-row" key={run.id}><button className="text-action" disabled={busy} onClick={()=>{setBusy(true);refresh(run.id).catch(e=>setError(e.message)).finally(()=>setBusy(false));}}>v{run.versionNumber??numberOf(run.versionId)} · {run.startDate} to {run.endDate}</button><a className="text-action" href={`/api/portfolios/export?run=${run.id}`}>Export</a></div>)}{!data.runs.some(run=>versionsForDraft.some(v=>v.id===run.versionId)||run.versionId===versionId)&&<p className="subtle-note">No saved tests for this portfolio yet.</p>}</div></details>
       </div>
     </>}
   </div>;

@@ -6,10 +6,16 @@ import { paperConfigured, PaperError, assertLocalPaperRequest as local } from '@
 import { connectPaper, paperTick, resolveUncertain } from '@/lib/paper-execution.mjs';
 import { validateRange } from '@/lib/market-data.mjs';
 import { marketTime } from '@/lib/detector.mjs';
+import {numberPortfolioVersions} from '@/lib/portfolio-editor.mjs';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 async function state(store) {
   const snapshot = await store.snapshot();
+  if(snapshot.version){
+    const rows=await store.db.prepare('SELECT * FROM portfolio_versions ORDER BY id').all();
+    const versions=numberPortfolioVersions(rows.map(row=>({...row,...JSON.parse(row.definition_json)})));
+    snapshot.version=versions.find(version=>version.id===snapshot.version.id)??snapshot.version;
+  }
   return {
     configured: paperConfigured(),
     feed: process.env.ALPACA_DATA_FEED || 'iex',

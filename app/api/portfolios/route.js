@@ -7,11 +7,13 @@ import { validateRange, loadMarketData } from '@/lib/market-data.mjs';
 import { marketTime } from '@/lib/detector.mjs';
 import { scanPortfolio } from '@/lib/portfolio-monitor.mjs';
 import {loadEarningsInputs} from '@/lib/storage/earnings-inputs.mjs';
+import {portfolioBacktest} from '@/lib/portfolio-engine.mjs';
+import {numberPortfolioSnapshot} from '@/lib/portfolio-editor.mjs';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 async function response(store, presets, run, selection = {}) {
   return Response.json({
-    ...(await store.snapshot(run)),
+    ...numberPortfolioSnapshot(await store.snapshot(run)),
     presets: await presets.list(),
     ...selection
   }, {
@@ -54,7 +56,7 @@ function validateTestRange(body){
   if(body.warmupFrom>body.startDate)throw new PresetError('Warmup must begin on or before the test start.');
   if(body.endDate>marketTime(new Date().toISOString()).slice(0,10))throw new PresetError('Test through must be today or earlier.');
 }
-async function runTest(cache,store,version,body){
+async function runTest(cache,store,version,body,preview=false){
   const datasets={};let count=0;
   for(const symbol of version.symbols){
     const data=await loadMarketData({cache,symbol,from:body.warmupFrom,to:body.endDate,key:process.env.FMP_API_KEY});
@@ -62,6 +64,9 @@ async function runTest(cache,store,version,body){
     if(count>250000)throw new PresetError('Use a narrower range or fewer symbols (250,000 input candles maximum).');
   }
   const earningsInputs=await loadEarningsInputs({definition:version,from:body.startDate,to:body.endDate});
+  if(preview)return {preview:true,id:null,versionId:null,definition:version,
+    warmupFrom:body.warmupFrom,startDate:body.startDate,endDate:body.endDate,
+    result:portfolioBacktest(datasets,version,{startDate:body.startDate,endDate:body.endDate,earningsInputs})};
   return store.saveRun(version,body.warmupFrom,body.startDate,body.endDate,datasets,earningsInputs);
 }
 async function handlePOST(request) {
@@ -79,7 +84,11 @@ async function handlePOST(request) {
       presets = PresetStore(cache.db),
       store = PortfolioStore(cache.db);
     let run,selectedDraftId,selectedVersionId;
-    if(body.action==='copyVersion'){
+    if(body.action==='preview'){
+      validateTestRange(body);
+      const definition=await store.prepareDraft(body);
+      return Response.json({run:await runTest(cache,store,definition,body,true)},{headers:{'Cache-Control':'no-store'}});
+    }else if(body.action==='copyVersion'){
       if(!Number.isSafeInteger(body.versionId)||body.versionId<1)throw new PresetError('Choose a portfolio version.');
       selectedDraftId=(await store.copyVersion(body.versionId)).id;
     }else if(body.action==='saveVersion'){

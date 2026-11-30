@@ -147,3 +147,10 @@ test('Postgres edit-a-copy preserves frozen rules and reuses an unchanged saved 
  assert.equal((await store.ensureVersion(saved.id)).id,updated.id);assert.deepEqual(updated.config,v.config);assert.equal(updated.sourceVersionId,v.id);
  assert.equal((await store.version(v.id)).definition_json,v.definition_json);
 }));
+
+test('Postgres preview preparation leaves portfolios, versions and saved runs unchanged',()=>withStorage(cache,async()=>{
+ const v=await version(),store=portfolioStore(cache.db),before=await store.snapshot();
+ const definition=await store.prepareDraft({name:'Unsaved experiment',symbols:v.symbols,startingCapital:1700,config:v.config,execution:v.execution});
+ assert.equal(definition.id,null);assert.equal(definition.execution.startingCapital,1700);
+ assert.deepEqual(await store.snapshot(),before);
+}));

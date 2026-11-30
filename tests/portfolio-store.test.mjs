@@ -175,3 +175,11 @@ test('editing a version preserves its exact rules after preset changes and delet
  assert.equal(store.version(version.id).definition_json,original);assert.equal(store.version(version.id).hash,hash);
  assert.throws(()=>store.copyVersion(99999),e=>e.status===404);
 });
+
+test('preparing unsaved backtest settings never persists a draft, version or run',t=>{
+ const {store,version}=fixture(t),before=store.snapshot();
+ const definition=store.prepareDraft({name:'Unsaved new portfolio',symbols:version.symbols,startingCapital:1700,maximumPositions:2,allocationMode:'fixed-slots',entryTiming:'trigger',earningsDaysBefore:0,config:version.config,execution:version.execution});
+ assert.equal(definition.id,null);assert.equal(definition.execution.startingCapital,1700);
+ const result=portfolioBacktest({TSLA:bars,NVDA:bars},definition,{startDate:'2026-10-05',endDate:'2026-10-09'});
+ assert.ok(result.stats);assert.deepEqual(store.snapshot(),before);
+});
