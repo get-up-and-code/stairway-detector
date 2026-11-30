@@ -29,9 +29,9 @@ class Broker {
  submit(body){assert.ok(!this.list.has(body.client_order_id),'Duplicate broker submission');this.submitted.push({...body});const order={...body,id:'broker-'+this.submitted.length,status:'new',filled_qty:'0',filled_avg_price:null};this.list.set(body.client_order_id,order);if(body.type==='market')this.fill(order,this.partial?0.5:1);if(this.loseResponse){this.loseResponse=false;throw Error('network response lost');}return Promise.resolve({...order});}
  cancel(id){const order=[...this.list.values()].find(o=>o.id===id);assert.ok(order);if(this.cancelImmediate)order.status='canceled';else this.pendingCancels.push(order);return Promise.resolve(null);}
 }
-function fixture(t,mode='equal-split'){
+function fixture(t,mode='equal-split',earningsDaysBefore=0){
  const cache=new CandleCache(':memory:');t.after(()=>cache.close());const presets=new PresetStore(cache.db),preset=presets.save({name:'Paper baseline',config:defaults,execution:backtestDefaults}),portfolios=new PortfolioStore(cache.db);
- const draft=portfolios.saveDraft({name:'Paper',presetId:preset.id,symbols:['AMD','NVDA'],startingCapital:1000,maximumPositions:3,allocationMode:mode,entryTiming:'same-close'}),version=portfolios.freeze(draft.id),store=new PaperStore(cache.db),api=new Broker();
+ const draft=portfolios.saveDraft({name:'Paper',presetId:preset.id,symbols:['AMD','NVDA'],startingCapital:1000,maximumPositions:3,allocationMode:mode,entryTiming:'same-close',earningsDaysBefore}),version=portfolios.freeze(draft.id),store=new PaperStore(cache.db),api=new Broker();
  store.deploy(version,'2026-10-01');cache.db.prepare("UPDATE alpaca_control SET account_id='paper-test',mode='automate',baseline='2026-10-12 09:00',watermark='2026-10-12 09:00',last_scan=? WHERE id=1").run(now.toISOString());
  const signal=symbol=>store.rememberSignal(version,symbol,'2026-10-12 10:00',{entry:100,stop:90,h1:{index:0,price:95},hl1:{index:1,price:91},h2:{index:2,price:99}},'ready','Test signal');
  const tick=()=>paperTick({cache,api,now});return {cache,store,api,version,signal,tick};
@@ -205,4 +205,35 @@ test('a consistent disk backup can restart an accepted-but-unacknowledged order 
  const path=backupPaperDatabase(f.cache,now);assert.equal(backupPaperDatabase(f.cache,now),path);
  const restored=new CandleCache(path);try{await paperTick({cache:restored,api:f.api,now});const state=new PaperStore(restored.db);assert.ok(state.trades()[0].quantity>0);assert.equal(f.api.submitted.filter(o=>o.side==='buy').length,1);assert.equal(state.snapshot().fills.length,1);}finally{restored.close();}
  }finally{if(old===undefined)delete process.env.STAIRWAY_BACKUP_DIR;else process.env.STAIRWAY_BACKUP_DIR=old;assert.ok(directory.startsWith(root+sep));rmSync(directory,{recursive:true,force:true});}
+});
+
+const earningsSessions=['2026-10-02','2026-10-05','2026-10-06','2026-10-07','2026-10-08','2026-10-09','2026-10-12','2026-10-13','2026-10-14'];
+const earningsContext=(events=[],status='available')=>({status,from:'2026-10-12',to:'2026-10-14',events,tradingDays:earningsSessions});
+const upcomingEarnings={ticker:'AMD',eventDate:'2026-10-13',eventStatus:'scheduled'};
+test('earnings window blocks ready signals and unavailable calendars block all new buys',async t=>{
+ for(const context of [earningsContext([upcomingEarnings]),earningsContext([],'unavailable')]){
+  const f=fixture(t,'equal-split',1);f.signal('AMD');
+  await paperTick({cache:f.cache,api:f.api,now,scan:false,earningsLoader:async()=>context});
+  assert.equal(f.api.submitted.length,0);assert.equal(f.store.snapshot().signals[0].status,'skipped');
+  assert.match(f.store.snapshot().signals[0].reason??f.store.snapshot().signals[0].detail,/Earnings|earnings/);
+ }
+});
+test('earnings exit closes a paused owned position and a lost response never duplicates the sell',async t=>{
+ const f=fixture(t,'equal-split',1);f.signal('AMD');
+ const tick=context=>paperTick({cache:f.cache,api:f.api,now,scan:false,earningsLoader:async()=>context});
+ await tick(earningsContext());assert.ok(f.store.trades()[0].quantity>0);
+ f.store.mode('paused');f.api.loseResponse=true;
+ await tick(earningsContext([upcomingEarnings]));
+ await tick(earningsContext([upcomingEarnings]));
+ assert.equal(f.api.submitted.filter(o=>o.side==='sell').length,1);
+ assert.equal(f.store.trades()[0].quantity,0);assert.ok(f.store.trades()[0].earningsExit);
+});
+test('earnings window interrupts an admitted allocation before any remaining buy is sent',async t=>{
+ const f=fixture(t,'equal-split',1);f.signal('AMD');f.api.partial=true;
+ await paperTick({cache:f.cache,api:f.api,now,scan:false,earningsLoader:async()=>earningsContext()});
+ assert.ok(f.store.batch());const buys=f.api.submitted.filter(o=>o.side==='buy').length;
+ await paperTick({cache:f.cache,api:f.api,now,scan:false,earningsLoader:async()=>earningsContext([upcomingEarnings])});
+ await paperTick({cache:f.cache,api:f.api,now,scan:false,earningsLoader:async()=>earningsContext([upcomingEarnings])});
+ assert.equal(f.api.submitted.filter(o=>o.side==='buy').length,buys);
+ assert.ok(!f.store.batch());
 });

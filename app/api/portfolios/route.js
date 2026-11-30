@@ -6,6 +6,7 @@ import { PresetError } from '@/lib/settings-presets.mjs';
 import { validateRange, loadMarketData } from '@/lib/market-data.mjs';
 import { marketTime } from '@/lib/detector.mjs';
 import { scanPortfolio } from '@/lib/portfolio-monitor.mjs';
+import {loadEarningsInputs} from '@/lib/storage/earnings-inputs.mjs';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 async function response(store, presets, run) {
@@ -83,7 +84,8 @@ async function handlePOST(request) {
         count += data.bars.length;
         if (count > 250000) throw new PresetError('Use a narrower range or fewer symbols (250,000 input candles maximum).');
       }
-      run = (await store.saveRun(v, body.warmupFrom, body.startDate, body.endDate, datasets)).id;
+      const earningsInputs=await loadEarningsInputs({definition:v,from:body.startDate,to:body.endDate});
+      run = (await store.saveRun(v, body.warmupFrom, body.startDate, body.endDate, datasets, earningsInputs)).id;
     } else if (body.action === 'deploy') await store.deploy(body.versionId, body.warmupFrom);else if (body.action === 'monitor') await store.setEnabled(body.enabled);else if (body.action === 'scan') {
       if (!(await store.control()).version_id) throw new PresetError('Deploy a portfolio first.');
       await scanPortfolio({

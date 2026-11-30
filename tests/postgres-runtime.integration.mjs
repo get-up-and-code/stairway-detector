@@ -20,7 +20,7 @@ const scoped=q=>q.replaceAll('public.',`"${schema}".`);
 before(async()=>{await sql.unsafe(`CREATE SCHEMA "${schema}"`);await sql.unsafe(scoped(schemaSql()));await sql.unsafe(scoped(readFileSync('db/stairway-runtime.sql','utf8')));});
 after(async()=>{try{assert.match(schema,/^stairway_test_[a-f0-9]+$/);await sql.unsafe(`DROP SCHEMA IF EXISTS "${schema}" CASCADE`);}finally{await closePostgres();}});
 beforeEach(async()=>{await sql.unsafe(`TRUNCATE ${storageTables.map(t=>`"${schema}"."${t.target}"`).join(',')} RESTART IDENTITY`);await sql.unsafe(`INSERT INTO "${schema}".stairway_alpaca_control(id) VALUES(1);INSERT INTO "${schema}".stairway_portfolio_live(id) VALUES(1);`);});
-async function version(){const presets=presetStore(cache.db),saved=await presets.save({name:'Frozen',config:defaults,execution:backtestDefaults}),portfolios=portfolioStore(cache.db);const draft=await portfolios.saveDraft({name:'Test',presetId:saved.id,symbols:['AMD','NVDA'],startingCapital:1000,maximumPositions:3,allocationMode:'equal-split',entryTiming:'same-close'});return portfolios.freeze(draft.id);}
+async function version(earningsDaysBefore=0){const presets=presetStore(cache.db),saved=await presets.save({name:'Frozen',config:defaults,execution:backtestDefaults}),portfolios=portfolioStore(cache.db);const draft=await portfolios.saveDraft({name:'Test',presetId:saved.id,symbols:['AMD','NVDA'],startingCapital:1000,maximumPositions:3,allocationMode:'equal-split',entryTiming:'same-close',earningsDaysBefore});return portfolios.freeze(draft.id);}
 class Broker{
  deferFill=false;quoteTime=null;cash=100000;book=new Map();list=new Map();submitted=[];loseResponse=false;
  async account(){return {id:'test-only-paper',status:'ACTIVE',currency:'USD',cash:String(this.cash),equity:String(this.cash),trading_blocked:false};}
@@ -103,3 +103,33 @@ test('cron job locks stay exclusive through transaction pooling and release afte
  });
  assert.deepEqual(result,{completed:true});assert.deepEqual(await other.jobLock(79,async()=>({completed:true})),{completed:true});
 });
+
+
+test('Postgres freezes earnings policy and saved calendar inputs reproduce the exported run',()=>withStorage(cache,async()=>{
+ const old=await version(),store=portfolioStore(cache.db);
+ const draft=await store.saveDraft({id:old.draft_id,name:'Avoid earnings',presetId:old.presetId,symbols:old.symbols,startingCapital:1000,maximumPositions:3,allocationMode:'equal-split',entryTiming:'same-close',earningsDaysBefore:2});
+ const updated=await store.freeze(draft.id);
+ assert.equal(updated.earningsDaysBefore,2);assert.equal((await store.version(old.id)).earningsDaysBefore,0);assert.notEqual(updated.hash,old.hash);
+ await assert.rejects(store.saveDraft({id:draft.id,name:'Bad',presetId:old.presetId,symbols:old.symbols,startingCapital:1000,earningsDaysBefore:6}),e=>e.status===400);
+ const bars=backtestDemoBars(),inputs={status:'available',events:[],tradingDays:['2026-10-01','2026-10-02','2026-10-05','2026-10-06','2026-10-07','2026-10-08','2026-10-09'],from:'2026-10-05',to:'2026-10-09',knowledgeMode:'retrospective'};
+ const saved=await store.saveRun(updated,'2026-10-05','2026-10-05','2026-10-09',{AMD:bars,NVDA:bars},inputs);
+ const exported=await store.run(saved.id,true);
+ assert.deepEqual(exported.result.earningsInputs,inputs);
+ const {portfolioBacktest}=await import('../lib/portfolio-engine.mjs');
+ assert.deepEqual(exported.result,portfolioBacktest(exported.datasets,exported.version,{startDate:exported.startDate,endDate:exported.endDate,earningsInputs:exported.result.earningsInputs}));
+}));
+
+
+test('Postgres earnings policy reconciles a paused position exit exactly once',()=>withStorage(cache,async()=>{
+ const v=await version(1),store=paperStore(cache.db),api=new Broker(),now=new Date();
+ await store.deploy(v,'2026-01-01');await cache.db.prepare("UPDATE alpaca_control SET account_id='test-only-paper',mode='automate',baseline='2026-01-01 00:00',watermark='2026-01-01 00:00' WHERE id=1").run();
+ await store.rememberSignal(v,'AMD',marketTime(new Date(now.getTime()-3600000).toISOString()),{entry:100,stop:90,h1:{index:0,price:95},hl1:{index:1,price:91},h2:{index:2,price:99}},'ready','Test only');
+ const day=marketTime(now.toISOString()).slice(0,10),next=new Date(Date.parse(day+'T12:00:00Z')+86400000).toISOString().slice(0,10);
+ let inputs={status:'available',from:day,to:next,events:[],tradingDays:[day,next]};
+ const tick=()=>paperTick({cache,api,scan:false,earningsLoader:async()=>inputs});
+ assert.equal((await tick()).ok,true);assert.ok((await store.trades())[0].quantity>0);
+ await store.mode('paused');inputs={...inputs,events:[{ticker:'AMD',eventDate:next,eventStatus:'scheduled'}]};
+ assert.equal((await tick()).ok,true);assert.equal((await store.trades())[0].quantity,0);
+ assert.equal((await tick()).ok,true);assert.equal(api.submitted.filter(o=>o.side==='sell').length,1);
+ assert.ok((await store.trades())[0].earningsExit);
+}));
