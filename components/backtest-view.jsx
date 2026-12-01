@@ -11,19 +11,42 @@ const money = n => n == null ? '—' : `${n < 0 ? '−' : ''}$${Math.abs(n).toFi
 const signed = n => `${n > 0 ? '+' : ''}${money(n)}`;
 
 export function EquityChart({ simulation, emptyMessage = 'No candles in this backtest range at the current replay position.' }) {
+  const [hover,setHover]=useState(null);
   const points = simulation.equity;
   if (!points.length) return <p className="empty-text">{emptyMessage}</p>;
   const values = [simulation.config.startingCapital, ...points.map(p => p.value)];
   const min = Math.min(...values), max = Math.max(...values), pad = Math.max(1, (max - min) * 0.15);
   const y = v => 22 + (max + pad - v) / (max - min + pad * 2) * 150;
   const x = i => 28 + i / Math.max(1, points.length - 1) * 840;
-  return <div className="equity-chart"><svg viewBox="0 0 970 210" role="img" aria-label="Account equity curve including closed and open trade PnL">
+  const active=hover?.points===points?hover.index:null;
+  const point=active==null?null:points[active];
+  const totalPct=point&&simulation.config.startingCapital>0?(point.value/simulation.config.startingCapital-1)*100:null;
+  function select(index){setHover({points,index:Math.max(0,Math.min(points.length-1,index))});}
+  function move(event){
+    const matrix=event.currentTarget.getScreenCTM();if(!matrix)return;
+    const location=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+    select(Math.round((location.x-28)/840*Math.max(1,points.length-1)));
+  }
+  function navigate(event){
+    if(!['ArrowLeft','ArrowRight','Home','End','Escape'].includes(event.key))return;
+    event.preventDefault();
+    if(event.key==='Escape'){setHover(null);return;}
+    select(event.key==='Home'?0:event.key==='End'?points.length-1:(active??0)+(event.key==='ArrowLeft'?-1:1));
+  }
+  return <div className="equity-chart"><svg viewBox="0 0 970 210" role="img" tabIndex={0}
+    aria-label="Account equity curve. Hover or use left and right arrow keys to inspect date and total P&L percentage."
+    onKeyDown={navigate} onFocus={()=>select(points.length-1)} onBlur={()=>setHover(null)} onPointerLeave={()=>setHover(null)}>
+
     <line x1="28" x2="868" y1={y(simulation.config.startingCapital)} y2={y(simulation.config.startingCapital)} stroke="var(--line-strong)" strokeDasharray="4 4"/>
     {[min, (min + max) / 2, max].filter((v, i, a) => a.indexOf(v) === i).map(v => <g key={v}><line x1="28" x2="868" y1={y(v)} y2={y(v)} stroke="var(--chart-grid)"/><text x="885" y={y(v) + 4} className="axis">{money(v)}</text></g>)}
     <polyline points={points.map((p, i) => `${x(i)},${y(p.value)}`).join(' ')} fill="none" stroke="var(--positive)" strokeWidth="2.5"/>
     {points.length === 1 && <circle cx={x(0)} cy={y(points[0].value)} r="3" fill="var(--positive)"/>}
+    {point&&<g pointerEvents="none"><line x1={x(active)} x2={x(active)} y1="22" y2="172" stroke="var(--muted)" strokeDasharray="3 4"/><circle cx={x(active)} cy={y(point.value)} r="4" fill="var(--positive)" stroke="var(--surface)" strokeWidth="2"/></g>}
+    <rect x="28" y="10" width="840" height="168" fill="transparent" onPointerMove={move} onPointerDown={move}/>
     <text x="28" y="199" className="axis">{points[0].date}</text><text x="868" y="199" textAnchor="end" className="axis">{points.at(-1).date} ET</text>
-  </svg></div>;
+  </svg>{point&&<div className="equity-tooltip" role="tooltip" style={{left:`clamp(100px, ${x(active)/970*100}%, calc(100% - 100px))`}}>
+    <span>{point.date} ET</span><strong className={totalPct<0?'pnl-negative':'pnl-positive'}>Total P&amp;L: {totalPct==null?'—':`${totalPct>0?'+':''}${totalPct.toFixed(2)}%`}</strong>
+  </div>}</div>;
 }
 
 export default function BacktestView({ symbol, bars, result, simulation, options, error, source, onDemo, selectedSetup, onSelectSetup, stopBuffer }) {
