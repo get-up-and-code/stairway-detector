@@ -6,6 +6,7 @@ import { paperConfigured, PaperError, assertLocalPaperRequest as local } from '@
 import { connectPaper, paperTick, resolveUncertain } from '@/lib/paper-execution.mjs';
 import { validateRange } from '@/lib/market-data.mjs';
 import { marketTime } from '@/lib/detector.mjs';
+import {paperWatchlist} from '@/lib/paper-watchlist.mjs';
 import {numberPortfolioVersions} from '@/lib/portfolio-editor.mjs';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -26,8 +27,14 @@ async function state(store) {
 async function handleGET(request) {
   try {
     local(request);
-    const store = PaperStore(getCandleCache().db),
-      snapshot = await state(store);
+    const store = PaperStore(getCandleCache().db);
+    const params = new URL(request.url).searchParams;
+    if (params.has('watchlist')) {
+      const symbol = params.get('symbol');
+      const scan = await paperWatchlist(store,symbol,Number(params.get('setup')));
+      return Response.json(scan,{headers:{'Cache-Control':'no-store'}});
+    }
+    const snapshot = await state(store);
     if (new URL(request.url).searchParams.has('export')) {
       const db = store.db;
       return Response.json({

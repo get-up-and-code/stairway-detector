@@ -3,6 +3,7 @@ import {useCallback,useEffect,useRef,useState} from 'react';
 import {Settings2} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import Drawer from '@/components/ui/drawer';
+import PaperWatchlist from '@/components/paper-watchlist';
 import DatabaseStatus from '@/components/database-status';
 import {startupRange} from '@/lib/workspace-settings.mjs';
 const money=n=>n!=null&&Number.isFinite(Number(n))?`${Number(n)<0?'-':''}$${Math.abs(Number(n)).toFixed(2)}`:'—';
@@ -26,7 +27,7 @@ export default function AlpacaPaperWorkspace({section='overview',versions=[],sel
  const chosen=versions.find(v=>String(v.id)===versionId),sameVersion=String(c?.version_id)===versionId;
  const connected=sameVersion&&Boolean(c?.account_id),nextMode=mode??c?.mode??'paused';
  function openSetup(){setSetupOpen(true);setConfirm(false);setMode(null);}
- return <section className="panel broker-monitor">
+ return <><section className="panel broker-monitor">
    <div className="panel-heading"><div><h2>{section==='activity'?'Paper trading activity':data?.version?.name??'Paper trading'}</h2><span className="monitor-subtitle">{c?.version_id?`v${data.version?.versionNumber??'—'} · Alpaca paper account`:'No portfolio selected'}</span></div><div className="heading-controls"><span className={`monitor-status ${running&&!stale&&!c?.error?'positive':'muted'}`}><i className="status-dot"/>{status}</span><button className="icon-button" aria-label="Trading settings" onClick={openSetup}><Settings2 size={18}/></button></div></div>
    {error&&!setupOpen&&<p className="data-message" role="alert">{error}</p>}
    {c?.error&&<p className="data-message" role="alert">{c.error}</p>}{c?.scan_error&&<p className="data-message" role="alert">{c.scan_error}</p>}
@@ -64,5 +65,5 @@ export default function AlpacaPaperWorkspace({section='overview',versions=[],sel
        </details>
      </>}
    </Drawer>
- </section>;
+ </section>{section==='overview'&&c&&<PaperWatchlist control={c} version={data.version} stale={stale}/>}</>;
 }
