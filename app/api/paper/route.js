@@ -2,7 +2,7 @@ import { storageHandler } from "@/lib/storage/runtime.mjs";
 import { getStorage as getCandleCache } from '@/lib/storage/runtime.mjs';
 import { paperStore as PaperStore } from '@/lib/storage/runtime.mjs';
 import { portfolioStore as PortfolioStore } from '@/lib/storage/runtime.mjs';
-import { paperConfigured, PaperError, assertLocalPaperRequest as local } from '@/lib/alpaca-paper.mjs';
+import { AlpacaPaper, paperConfigured, PaperError, assertLocalPaperRequest as local } from '@/lib/alpaca-paper.mjs';
 import { connectPaper, paperTick, resolveUncertain } from '@/lib/paper-execution.mjs';
 import { validateRange } from '@/lib/market-data.mjs';
 import { marketTime } from '@/lib/detector.mjs';
@@ -29,9 +29,21 @@ async function handleGET(request) {
     local(request);
     const store = PaperStore(getCandleCache().db);
     const params = new URL(request.url).searchParams;
+    if (params.has('setupQuote')) {
+      const symbol=params.get('setupQuote');
+      const control=await store.control(),version=await store.version();
+      if(control.deployment_id!==params.get('deployment') || version?.id!==control.version_id || !version?.symbols.includes(symbol)) {
+        throw new PaperError('Symbol is unavailable for this deployment.',404);
+      }
+      const api=new AlpacaPaper();
+      const quote=(await api.quotes([symbol])).quotes?.[symbol];
+      const ask=Number(quote?.ap);
+      const latest=Number.isFinite(ask)&&ask>0&&Number.isFinite(Date.parse(quote?.t))?{ask,at:quote.t,feed:api.feed}:null;
+      return Response.json({quote:latest},{headers:{'Cache-Control':'no-store'}});
+    }
     if (params.has('watchlist')) {
       const symbol = params.get('symbol');
-      const scan = await paperWatchlist(store,symbol,Number(params.get('setup')));
+      const scan = await paperWatchlist(store,symbol,Number(params.get('setup')),params.get('armedAt'));
       return Response.json(scan,{headers:{'Cache-Control':'no-store'}});
     }
     const snapshot = await state(store);
