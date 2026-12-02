@@ -166,3 +166,10 @@ h2{letter-spacing:.1px}
 
 .chart-zoom{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px 0}
 .chart-zoom button{background:var(--surface-raised);border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:5px 9px;font-size:11px}
+
+.watchlist-chart svg{max-height:clamp(200px,36vh,360px);min-height:0}
+.watchlist-chart-meta{padding:8px 16px;color:var(--muted);font-size:11px}
+.watchlist-table{max-height:clamp(110px,23vh,220px);overflow:auto}
+.watchlist-table .trade-table th{position:sticky;top:0;z-index:1}
+.watchlist-table .trade-table th,.watchlist-table .trade-table td{padding:6px 12px}
+.watchlist-table .watchlist-selected{background:var(--surface-active)}
