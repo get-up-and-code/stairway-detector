@@ -11,6 +11,17 @@ const detection=setups=>({setups,pivots:[]});
 const definition=(symbols=['A','B','C'],extra={})=>({...portfolioPolicy,engineVersion:3,allocationMode:'equal-split',maximumPositions:3,symbols,config:defaults,execution:{...backtestDefaults,entrySession:'all',stopMode:'fixed',...extra}});
 const run=(datasets,signals,extra={})=>portfolioBacktest(datasets,definition(Object.keys(datasets),extra),{},Object.fromEntries(Object.entries(signals).map(([s,v])=>[s,detection(v)])));
 
+test('profit-gated trailing keeps the initial stop until the candidate covers modeled costs',()=>{
+ const bars=[bar(0),bar(1,100),bar(2,104),bar(3,106,102),bar(4,109,105),bar(5,111,108)];
+ const signals={A:{setups:[setup(1,1)],pivots:[98,100.2,105,108].map((price,i)=>({type:'low',price,index:i+2,confirmedAt:i+2}))}};
+ const version={...definition(['A'],{stopMode:'trailing',commissionBps:10,slippageBps:10}),engineVersion:6,entryTiming:'same-close',earningsDaysBefore:0};
+ const baseline=portfolioBacktest({A:bars},version,{},signals);
+ const gated=portfolioBacktest({A:bars},{...version,execution:{...version.execution,profitGatedTrailing:true}},{},signals);
+ assert.deepEqual(baseline.trades[0].stopHistory.map(s=>s.price),[89.9,97.9,100.1,104.9]);
+ assert.deepEqual(gated.trades[0].stopHistory.map(s=>s.price),[89.9,104.9]);
+ assert.equal(gated.trades[0].stopHistory.at(-1).index,6);
+});
+
 test('equal split invests fully, reduces earlier holdings, and leaves exit proceeds idle',()=>{
  const a=[bar(0),bar(1),bar(2,120),bar(3,120),bar(4,120)],b=[bar(0),bar(1),bar(2),bar(3),bar(4,85,79,80)],c=[bar(0),bar(1),bar(2),bar(3),bar(4)];
  const r=run({A:a,B:b,C:c},{A:[setup(1,1)],B:[setup(1,2)],C:[setup(1,3)]});
