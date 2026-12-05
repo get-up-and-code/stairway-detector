@@ -140,6 +140,12 @@ h2{letter-spacing:.1px}
 .equity-tooltip{position:absolute;top:10px;transform:translateX(-50%);width:184px;padding:11px 13px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-raised);box-shadow:0 5px 20px var(--shadow);pointer-events:none;z-index:1;font-variant-numeric:tabular-nums}
 .equity-tooltip span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
 .equity-tooltip strong{font-size:12px;font-weight:600}
+.equity-trade-marker{cursor:pointer;stroke:var(--surface);stroke-width:1.5}
+.equity-trade-marker:hover,.equity-trade-marker:focus{stroke:var(--ink);stroke-width:2.5}
+.portfolio-trade-dialog{margin:auto;width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.portfolio-trade-dialog::backdrop{background:#0008}
+.portfolio-trade-dialog .trade-details{padding:4px 20px 16px}
+.portfolio-trade-dialog .trade-details b{white-space:normal;text-align:right}
 /* Task-focused workspaces. Secondary controls stay inside their own disclosures. */
 .workspace-switch{display:none}.workspace-navigation{display:grid;gap:8px}.sidebar-bottom small{margin-left:0}
 .clean-workspace{gap:22px}.workspace-heading,.editor-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}

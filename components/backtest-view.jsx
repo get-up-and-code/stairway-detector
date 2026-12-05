@@ -10,16 +10,31 @@ import PriceChart from '@/components/price-chart';
 const money = n => n == null ? '—' : `${n < 0 ? '−' : ''}$${Math.abs(n).toFixed(2)}`;
 const signed = n => `${n > 0 ? '+' : ''}${money(n)}`;
 
-export function EquityChart({ simulation, emptyMessage = 'No candles in this backtest range at the current replay position.' }) {
+export function EquityChart({ simulation, tradeMarkers = [], onSelectTrade, emptyMessage = 'No candles in this backtest range at the current replay position.' }) {
   const [hover,setHover]=useState(null);
+  const [activeMarker,setActiveMarker]=useState(null);
   const points = simulation.equity;
   if (!points.length) return <p className="empty-text">{emptyMessage}</p>;
-  const values = [simulation.config.startingCapital, ...points.map(p => p.value)];
-  const min = Math.min(...values), max = Math.max(...values), pad = Math.max(1, (max - min) * 0.15);
+  let min = simulation.config.startingCapital, max = min;
+  for (const {value} of points) {
+    min = Math.min(min, value);
+    max = Math.max(max, value);
+  }
+  const pad = Math.max(1, (max - min) * 0.15);
   const y = v => 22 + (max + pad - v) / (max - min + pad * 2) * 150;
   const x = i => 28 + i / Math.max(1, points.length - 1) * 840;
   const active=hover?.points===points?hover.index:null;
   const point=active==null?null:points[active];
+  const marker = activeMarker?.markers === tradeMarkers ? activeMarker : null;
+  const dateIndices = tradeMarkers.length ? new Map(points.map((p,i)=>[p.date,i])) : null;
+  const markersByIndex = new Map();
+  for (const trade of tradeMarkers) {
+    const index = dateIndices.get(trade.date);
+    if (index === undefined) continue;
+    const group = markersByIndex.get(index) ?? [];
+    group.push(trade);
+    markersByIndex.set(index,group);
+  }
   const totalPct=point&&simulation.config.startingCapital>0?(point.value/simulation.config.startingCapital-1)*100:null;
   function select(index){setHover({points,index:Math.max(0,Math.min(points.length-1,index))});}
   function move(event){
@@ -33,9 +48,9 @@ export function EquityChart({ simulation, emptyMessage = 'No candles in this bac
     if(event.key==='Escape'){setHover(null);return;}
     select(event.key==='Home'?0:event.key==='End'?points.length-1:(active??0)+(event.key==='ArrowLeft'?-1:1));
   }
-  return <div className="equity-chart"><svg viewBox="0 0 970 210" role="img" tabIndex={0}
+  return <div className="equity-chart"><svg viewBox="0 0 970 210" role={tradeMarkers.length?'group':'img'} tabIndex={0}
     aria-label="Account equity curve. Hover or use left and right arrow keys to inspect date and total P&L percentage."
-    onKeyDown={navigate} onFocus={()=>select(points.length-1)} onBlur={()=>setHover(null)} onPointerLeave={()=>setHover(null)}>
+    onKeyDown={navigate} onFocus={event=>{if(event.target===event.currentTarget)select(points.length-1);}} onBlur={()=>setHover(null)} onPointerLeave={()=>setHover(null)}>
 
     <line x1="28" x2="868" y1={y(simulation.config.startingCapital)} y2={y(simulation.config.startingCapital)} stroke="var(--line-strong)" strokeDasharray="4 4"/>
     {[min, (min + max) / 2, max].filter((v, i, a) => a.indexOf(v) === i).map(v => <g key={v}><line x1="28" x2="868" y1={y(v)} y2={y(v)} stroke="var(--chart-grid)"/><text x="885" y={y(v) + 4} className="axis">{money(v)}</text></g>)}
@@ -43,8 +58,23 @@ export function EquityChart({ simulation, emptyMessage = 'No candles in this bac
     {points.length === 1 && <circle cx={x(0)} cy={y(points[0].value)} r="3" fill="var(--positive)"/>}
     {point&&<g pointerEvents="none"><line x1={x(active)} x2={x(active)} y1="22" y2="172" stroke="var(--muted)" strokeDasharray="3 4"/><circle cx={x(active)} cy={y(point.value)} r="4" fill="var(--positive)" stroke="var(--surface)" strokeWidth="2"/></g>}
     <rect x="28" y="10" width="840" height="168" fill="transparent" onPointerMove={move} onPointerDown={move}/>
+    {[...markersByIndex].flatMap(([index,group])=>group.map((trade,i)=>{
+      const cx=x(index), cy=y(points[index].value)+(i===0?0:Math.ceil(i/2)*13*(i%2?-1:1));
+      const show=()=>setActiveMarker({markers:tradeMarkers,trade,cx});
+      return <circle key={trade.id} className="equity-trade-marker" cx={cx} cy={cy} r="5"
+        fill={trade.pnl<0?'var(--negative)':trade.pnl>0?'var(--positive)':'var(--muted)'}
+        role="button" tabIndex={0} aria-label={trade.summary}
+        onPointerEnter={show} onPointerLeave={()=>setActiveMarker(null)} onFocus={show} onBlur={()=>setActiveMarker(null)}
+        onClick={()=>onSelectTrade(trade.id)} onKeyDown={event=>{
+          if(event.key==='Enter'||event.key===' '){event.preventDefault();onSelectTrade(trade.id);}
+          if(event.key==='Escape')setActiveMarker(null);
+          event.stopPropagation();
+        }}/>;
+    }))}
     <text x="28" y="199" className="axis">{points[0].date}</text><text x="868" y="199" textAnchor="end" className="axis">{points.at(-1).date} ET</text>
-  </svg>{point&&<div className="equity-tooltip" role="tooltip" style={{left:`clamp(100px, ${x(active)/970*100}%, calc(100% - 100px))`}}>
+  </svg>{marker?<div className="equity-tooltip" role="tooltip" style={{left:`clamp(100px, ${marker.cx/970*100}%, calc(100% - 100px))`}}>
+    <span>{marker.trade.summary}</span>
+  </div>:point&&<div className="equity-tooltip" role="tooltip" style={{left:`clamp(100px, ${x(active)/970*100}%, calc(100% - 100px))`}}>
     <span>{point.date} ET</span><strong className={totalPct<0?'pnl-negative':'pnl-positive'}>Total P&amp;L: {totalPct==null?'—':`${totalPct>0?'+':''}${totalPct.toFixed(2)}%`}</strong>
   </div>}</div>;
 }
