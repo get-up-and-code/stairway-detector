@@ -40,6 +40,44 @@ test('next-open confirmation cannot cross into the earnings window',()=>{
  const result=portfolioBacktest({AMD:bars},definition('equal-split','close-confirmation'),{earningsInputs:inputs},{AMD:{pivots:[],setups:[setup(1,1)]}});
  assert.equal(result.trades.length,0);assert.equal(result.pendingEntries.length,0);assert.equal(result.decisions.at(-1).code,'earnings-avoidance');
 });
+test('watchlist earnings close a sector peer without closing unrelated positions',()=>{
+ const bars=['2026-11-25 10:00','2026-11-27 10:00','2026-11-30 10:00','2026-12-01 10:00','2026-12-02 10:00'].map(date=>bar(date));
+ const def={...definition('fixed-slots','trigger'),symbols:['AMD','NVDA','XOM'],closeSameSectorForEarnings:true};
+ const sectors={AMD:'technology',NVDA:'technology',XOM:'energy'};
+ const earningsInputs={...inputs,sectors};
+ const detections=Object.fromEntries(def.symbols.map(symbol=>[symbol,{pivots:[],setups:[setup(1,1),setup(2,2)]}]));
+ const result=portfolioBacktest({AMD:bars,NVDA:bars,XOM:bars},def,{earningsInputs},detections);
+ assert.deepEqual(result.trades.filter(trade=>trade.exitReason==='Earnings avoidance').map(trade=>trade.symbol).sort(),['AMD','NVDA']);
+ const guard=earningsGuard(def,earningsInputs);
+ assert.match(guard.entryReason('NVDA','2026-11-30'),/AMD earnings \(same sector\)/);
+ assert.equal(guard.entryReason('NVDA','2026-12-02'),null);
+ assert.equal(guard.blocked('XOM','2026-11-30'),null);
+ assert.equal(guard.blocked('SPY','2026-11-30'),null);
+ assert.equal(earningsGuard({...def,closeSameSectorForEarnings:false},earningsInputs).blocked('NVDA','2026-11-30'),null);
+});
+test('only the sector option reads Intrinziq classifications and a live lookup failure preserves direct exits',async()=>{
+ const calendar={coverage:{fullCoverage:true},events:[event],status:'available'};
+ const def={...definition('fixed-slots','trigger'),symbols:['AMD','NVDA','SPY']};
+ const calls=[];
+ const base={definition:def,from:inputs.from,to:inputs.to,
+   sql:{unsafe:async(query,params)=>{
+     calls.push(params);
+     assert.match(query,/public\.stock_data/);
+     return [{ticker:'AMD',sector:' Technology '},{ticker:'NVDA',sector:'TECHNOLOGY'},{ticker:'SPY',sector:'None'}];
+   }},
+   earningsLoader:async()=>calendar,calendarLoader:async()=>tradingDays.map(date=>({date}))};
+ await loadEarningsInputs(base);
+ assert.equal(calls.length,0);
+ const enabled={...base,definition:{...def,closeSameSectorForEarnings:true}};
+ assert.deepEqual((await loadEarningsInputs(enabled)).sectors,{AMD:'technology',NVDA:'technology'});
+ assert.deepEqual(calls,[[def.symbols]]);
+ const offline={...enabled,sql:{unsafe:async()=>{throw Error('offline');}}};
+ await assert.rejects(loadEarningsInputs(offline),/sector data is unavailable/);
+ const guard=earningsGuard(enabled.definition,await loadEarningsInputs({...offline,live:true}));
+ assert.equal(guard.blocked('AMD','2026-11-30').ticker,'AMD');
+ assert.equal(guard.blocked('NVDA','2026-11-30'),null);
+ assert.match(guard.entryReason('NVDA','2026-11-30'),/sector data unavailable/);
+});
 test('historical inputs reject uncovered periods and explicitly label retrospective knowledge',async()=>{
  const base={definition:definition('fixed-slots','trigger'),from:'2026-11-16',to:'2026-12-02',sql:{},calendarLoader:async()=>tradingDays.map(date=>({date}))};
  const calendar={coverage:{fullCoverage:true},events:[event],observedAt:'2026-11-30T12:30:00Z',status:'available'};
