@@ -93,3 +93,26 @@ test('shared earnings queries are read-only, bounded by observation time and rep
   assert.equal((await loadSharedEarnings({symbols:['TSLA'],from:'2026-11-30',to:'2026-12-10'}, {unsafe:async()=>[]})).status,'unavailable');
   await assert.rejects(loadSharedEarnings({symbols:['TSLA'],from:'2026-02-30',to:'2026-12-10'},sql),/Invalid/);
 });
+
+test('earnings freshness follows Intrinziq weekdays and its Central Time grace periods',async()=>{
+  const friday='2026-12-04T23:30:31Z';
+  const monday='2026-12-07T12:30:30Z';
+  const cases=[
+    ['2026-12-06T16:00:00Z',friday,'available'],
+    ['2026-12-07T12:59:59Z',friday,'available'],
+    ['2026-12-07T13:00:00Z',friday,'stale'],
+    ['2026-12-07T13:00:00Z',monday,'available'],
+    ['2026-12-07T23:59:59Z',monday,'available'],
+    ['2026-12-08T00:00:00Z',monday,'stale'],
+    ['2026-12-06T16:00:00Z','2026-12-04T12:30:30Z','stale'],
+    // The verified weekday schedule also runs on market holidays and follows DST.
+    ['2026-05-25T11:59:59Z','2026-05-22T22:30:30Z','available'],
+    ['2026-05-25T12:00:00Z','2026-05-22T22:30:30Z','stale'],
+  ];
+  for(const [asOf,observedAt,status] of cases){
+    const from=asOf.slice(0,10);
+    const refresh={id:'r',windowStart:observedAt.slice(0,10),windowEnd:'2026-12-31',observedAt};
+    const sql={unsafe:async query=>query.includes('FROM public.earnings_calendar_refreshes')?[refresh]:[]};
+    assert.equal((await loadSharedEarnings({symbols:['TSLA'],from,to:from,asOf},sql)).status,status,asOf);
+  }
+});

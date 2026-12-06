@@ -86,9 +86,13 @@ test('historical inputs reject uncovered periods and explicitly label retrospect
  await assert.rejects(loadEarningsInputs({...base,earningsLoader:async()=>({...calendar,coverage:{fullCoverage:false}})}),/does not cover/);
  const unavailable=await loadEarningsInputs({...base,live:true,earningsLoader:async()=>{throw Error('offline');}});
  assert.ok(earningsGuard(base.definition,unavailable).entryReason('AMD','2026-11-30'));
+ const stale=await loadEarningsInputs({...base,live:true,earningsLoader:async()=>({...calendar,status:'stale'})});
+ const guard=earningsGuard(base.definition,stale);
+ assert.match(guard.entryReason('AMD','2026-11-30'),/refresh overdue/);
+ assert.equal(guard.blocked('AMD','2026-11-30').ticker,'AMD');
 });
 test('adjacent shared calendar snapshots cover a multi-month historical request',async()=>{
- const refreshes=[{id:'a',windowStart:'2026-09-01',windowEnd:'2026-10-31',observedAt:'2026-11-30T12:00:00Z'},{id:'b',windowStart:'2026-11-01',windowEnd:'2026-12-31',observedAt:'2026-11-30T12:00:00Z'}];
+ const refreshes=[{id:'a',windowStart:'2026-09-01',windowEnd:'2026-10-31',observedAt:'2026-11-30T12:30:00Z'},{id:'b',windowStart:'2026-11-01',windowEnd:'2026-12-31',observedAt:'2026-11-30T12:30:00Z'}];
  const sql={unsafe:async query=>query.includes('FROM public.earnings_calendar_refreshes')?refreshes:[]};
  const result=await loadSharedEarnings({symbols:['AMD'],from:'2026-09-01',to:'2026-12-15',asOf:'2026-11-30T14:00:00Z'},sql);
  assert.equal(result.coverage.fullCoverage,true);assert.equal(result.status,'available');
