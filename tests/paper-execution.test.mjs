@@ -29,9 +29,9 @@ class Broker {
  submit(body){assert.ok(!this.list.has(body.client_order_id),'Duplicate broker submission');this.submitted.push({...body});const order={...body,id:'broker-'+this.submitted.length,status:'new',filled_qty:'0',filled_avg_price:null};this.list.set(body.client_order_id,order);if(body.type==='market')this.fill(order,this.partial?0.5:1);if(this.loseResponse){this.loseResponse=false;throw Error('network response lost');}return Promise.resolve({...order});}
  cancel(id){const order=[...this.list.values()].find(o=>o.id===id);assert.ok(order);if(this.cancelImmediate)order.status='canceled';else this.pendingCancels.push(order);return Promise.resolve(null);}
 }
-function fixture(t,mode='equal-split',earningsDaysBefore=0,closeSameSectorForEarnings=false){
+function fixture(t,mode='equal-split',earningsDaysBefore=0,closeSameSectorForEarnings=false,riskPerTradePct){
  const cache=new CandleCache(':memory:');t.after(()=>cache.close());const presets=new PresetStore(cache.db),preset=presets.save({name:'Paper baseline',config:defaults,execution:backtestDefaults}),portfolios=new PortfolioStore(cache.db);
- const draft=portfolios.saveDraft({name:'Paper',presetId:preset.id,symbols:['AMD','NVDA'],startingCapital:1000,maximumPositions:3,allocationMode:mode,entryTiming:'same-close',earningsDaysBefore,closeSameSectorForEarnings}),version=portfolios.freeze(draft.id),store=new PaperStore(cache.db),api=new Broker();
+ const draft=portfolios.saveDraft({name:'Paper',presetId:preset.id,symbols:['AMD','NVDA'],startingCapital:1000,maximumPositions:3,allocationMode:mode,entryTiming:'same-close',earningsDaysBefore,closeSameSectorForEarnings,riskPerTradePct}),version=portfolios.freeze(draft.id),store=new PaperStore(cache.db),api=new Broker();
  store.deploy(version,'2026-10-01');cache.db.prepare("UPDATE alpaca_control SET account_id='paper-test',mode='automate',baseline='2026-10-12 09:00',watermark='2026-10-12 09:00',last_scan=? WHERE id=1").run(now.toISOString());
  const signal=symbol=>store.rememberSignal(version,symbol,'2026-10-12 10:00',{entry:100,stop:90,h1:{index:0,price:95},hl1:{index:1,price:91},h2:{index:2,price:99}},'ready','Test signal');
  const tick=()=>paperTick({cache,api,now});return {cache,store,api,version,signal,tick};
@@ -60,6 +60,15 @@ test('paper budget, actual fills and protective stops survive repeat ticks witho
 test('lost submission response is recovered by client ID and never resubmitted after restart',async t=>{
  const f=fixture(t);f.signal('AMD');f.api.loseResponse=true;await f.tick();assert.equal(f.api.submitted.length,1);assert.equal(f.store.orders()[0].status,'sending');
  await f.tick();assert.equal(f.api.submitted.filter(o=>o.side==='buy').length,1);assert.ok(f.store.trades()[0].quantity>0);assert.equal(f.store.snapshot().fills.length,1);
+});
+
+test('paper orders use the frozen risk percentage and quote-to-stop distance',async t=>{
+ const f=fixture(t,'fixed-slots',0,false,2);
+ f.api.prices.AMD=110;
+ f.signal('AMD');
+ assert.deepEqual(await f.tick(),{ok:true});
+ assert.equal(f.version.riskPerTradePct,2);
+ assert.equal(f.store.trades()[0].quantity,1);
 });
 
 test('a truly uncertain order blocks resubmission while an unexpired worker lease prevents overlap',async t=>{

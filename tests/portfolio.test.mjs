@@ -53,6 +53,21 @@ test('evaluation dates cannot override the frozen portfolio execution settings',
 });
 
 const slots=(n,symbols=['A','B','C'],execution={})=>({...def(symbols,execution),engineVersion:2,allocationMode:'fixed-slots',maximumPositions:n});
+test('fixed-slot entries honor the tighter of planned stop risk and capital',()=>{
+ const bars=[bar(0),bar(1),bar(2,100)];
+ for(const entryTiming of ['trigger','same-close','close-confirmation']){
+  for(const maximumPositions of [1,2]){
+   for(const capitalPerTradePct of [10,50]){
+    const definition={...slots(maximumPositions,['A']),engineVersion:6,entryTiming,capitalPerTradePct,riskPerTradePct:2};
+    const result=portfolioBacktest({A:bars},definition,{},{A:detection([setup(1,1)])});
+    assert.equal(result.trades.length,1,entryTiming);
+    const trade=result.trades[0];
+    const expected=Math.min(1000*capitalPerTradePct/100/trade.entryPrice,20/(trade.entryPrice-trade.initialStop));
+    assert.ok(Math.abs(trade.quantity-expected)<1e-8,entryTiming);
+   }
+  }
+ }
+});
 test('custom fixed-slot sizing targets portfolio equity across entry timings',()=>{
  const bars=[bar(0),bar(1),bar(2,100)];
  for(const entryTiming of ['trigger','same-close','close-confirmation']){
