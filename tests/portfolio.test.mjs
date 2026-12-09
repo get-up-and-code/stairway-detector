@@ -53,6 +53,26 @@ test('evaluation dates cannot override the frozen portfolio execution settings',
 });
 
 const slots=(n,symbols=['A','B','C'],execution={})=>({...def(symbols,execution),engineVersion:2,allocationMode:'fixed-slots',maximumPositions:n});
+test('custom fixed-slot sizing targets portfolio equity across entry timings',()=>{
+ const bars=[bar(0),bar(1),bar(2,100)];
+ for(const entryTiming of ['trigger','same-close','close-confirmation']){
+  for(const maximumPositions of [1,2]){
+   const definition={...slots(maximumPositions,['A']),engineVersion:6,entryTiming,capitalPerTradePct:12.5};
+   const result=portfolioBacktest({A:bars},definition,{},{A:detection([setup(1,1)])});
+   assert.equal(result.trades.length,1,entryTiming);
+   const trade=result.trades[0];
+   assert.ok(Math.abs(trade.entryPrice*trade.quantity-125)<1e-8,entryTiming);
+   assert.ok(Math.abs(result.equity.at(-1).cash-875)<1e-8,entryTiming);
+  }
+ }
+});
+test('custom per-trade targets can use the remaining cash without borrowing',()=>{
+ const bars=[bar(0),bar(1),bar(2)];
+ const result=portfolioBacktest({A:bars,B:bars},{...slots(2,['A','B']),capitalPerTradePct:75},{},
+  {A:detection([setup(1,1)]),B:detection([setup(1,1)])});
+ assert.deepEqual(result.trades.map(trade=>trade.quantity),[7.5,2.5]);
+ assert.equal(result.equity.at(-1).cash,0);
+});
 test('fixed slots admit ranked concurrent trades, keep unused cash, and report all capacity blockers',()=>{
  const bars=[bar(0),bar(1),bar(2)];
  const r=portfolioBacktest({A:bars,B:bars,C:bars},slots(2),{},{A:detection([setup(1,1)]),B:detection([setup(1,1)]),C:detection([setup(1,2)])});
